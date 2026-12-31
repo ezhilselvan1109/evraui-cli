@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://evraui.com">
-      <img width="20%" src="https://raw.githubusercontent.com/ezhilselvan1109/evraui/v3/apps/docs/public/icons/readme-logo.png" alt="evraui" />
+      <img width="20%" src="https://raw.githubusercontent.com/ezhilselvan1109/evraui/main/apps/docs/public/icons/readme-logo.png" alt="evraui" />
       <h1 align="center">@evraui/codemod</h1>
   </a>
 </p>
