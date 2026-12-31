@@ -20,7 +20,7 @@ describe('pullDocs', () => {
     }
   });
 
-  it('clones the v3 docs branch into .evraui-docs', async () => {
+  it('clones the main docs branch into .evraui-docs', async () => {
     cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-pull-'));
     vi.mocked(cloneDocsFolder).mockResolvedValue();
 
@@ -29,7 +29,7 @@ describe('pullDocs', () => {
     expect(result.success).toBe(true);
     expect(result.docsPath).toBe(path.join(cwd, '.evraui-docs'));
     expect(cloneDocsFolder).toHaveBeenCalledWith(
-      'v3',
+      'main',
       path.join(cwd, '.evraui-docs'),
       'react',
       true
@@ -45,7 +45,7 @@ describe('pullDocs', () => {
     const result = await pullDocs({cwd, docsDir, selection: 'native'});
 
     expect(result.docsPath).toBe(docsDir);
-    expect(cloneDocsFolder).toHaveBeenCalledWith('v3', docsDir, 'native', false);
+    expect(cloneDocsFolder).toHaveBeenCalledWith('main', docsDir, 'native', false);
   });
 
   it('returns a failure when the clone throws', async () => {

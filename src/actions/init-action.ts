@@ -1,20 +1,20 @@
-import type { Agent } from '@helpers/detect';
-import type { GetUnionLastValue, InitOptions } from '@helpers/type';
+import type {Agent} from '@helpers/detect';
+import type {GetUnionLastValue, InitOptions} from '@helpers/type';
 
-import { existsSync, renameSync, rmSync } from 'node:fs';
+import {existsSync, renameSync, rmSync} from 'node:fs';
 
 import * as p from '@clack/prompts';
 import chalk from 'chalk';
-import { join } from 'pathe';
+import {join} from 'pathe';
 
-import { changeNpmrc } from '@helpers/actions/init/change-npmrc';
-import { downloadTemplate } from '@helpers/fetch';
-import { checkInitOptions } from '@helpers/init';
-import { exitWithJson, isJsonMode } from '@helpers/json-output';
-import { getPackageManagerInfo, strip } from '@helpers/utils';
-import { selectClack, taskClack, textClack } from 'src/prompts/clack';
+import {changeNpmrc} from '@helpers/actions/init/change-npmrc';
+import {downloadTemplate} from '@helpers/fetch';
+import {checkInitOptions} from '@helpers/init';
+import {exitWithJson, isJsonMode} from '@helpers/json-output';
+import {getPackageManagerInfo, strip} from '@helpers/utils';
+import {selectClack, taskClack, textClack} from 'src/prompts/clack';
 
-import { ROOT } from '../constants/path';
+import {ROOT} from '../constants/path';
 import {
   APP_DIR,
   APP_REPO,
@@ -44,7 +44,7 @@ function abortInit(message: string): never {
   if (!isJsonMode()) {
     p.cancel(message);
   }
-  exitWithJson({ command: 'init', error: strip(message), ok: false }, 1);
+  exitWithJson({command: 'init', error: strip(message), ok: false}, 1);
   process.exit(1);
 }
 
@@ -59,7 +59,7 @@ function assertValidProjectName(projectName: string) {
 }
 
 export async function initAction(_projectName?: string, options: InitOptions = {}) {
-  const { package: _package, template: _template } = options;
+  const {package: _package, template: _template} = options;
 
   /** ======================== Check invalid options ======================== */
   checkInitOptions(_template, _package);
@@ -70,12 +70,12 @@ export async function initAction(_projectName?: string, options: InitOptions = {
   }
 
   /** ======================== Get the init info ======================== */
-  const { packageName, projectName, template } = await getTableInfo(
+  const {packageName, projectName, template} = await getTableInfo(
     _package,
     _projectName,
     _template
   );
-  const { run } = getPackageManagerInfo(packageName);
+  const {run} = getPackageManagerInfo(packageName);
 
   /** ======================== Generate template ======================== */
   assertValidProjectName(projectName);
@@ -117,7 +117,7 @@ export async function initAction(_projectName?: string, options: InitOptions = {
     p.outro(`🚀 Get started with ${chalk.cyanBright(`${packageName} ${run} dev`)}`);
   }
 
-  exitWithJson({ command: 'init', ok: true, packageManager: packageName, projectName, template }, 0);
+  exitWithJson({command: 'init', ok: true, packageManager: packageName, projectName, template}, 0);
   process.exit(0);
 }
 
@@ -140,7 +140,7 @@ async function generateTemplate(url: string, extractDir: string) {
 }
 
 function removeExtract(originName: string) {
-  rmSync(join(ROOT, originName), { force: true, recursive: true });
+  rmSync(join(ROOT, originName), {force: true, recursive: true});
 }
 
 function renameTemplate(originName: string, projectName: string) {
@@ -164,13 +164,13 @@ function renameTemplate(originName: string, projectName: string) {
 export type GenerateOptions<T, Last = GetUnionLastValue<T>> = [T] extends [never]
   ? []
   : [
-    ...GenerateOptions<Exclude<T, Last>>,
-    {
-      label: string;
-      value: Last;
-      hint: string;
-    }
-  ];
+      ...GenerateOptions<Exclude<T, Last>>,
+      {
+        label: string;
+        value: Last;
+        hint: string;
+      }
+    ];
 
 async function getTableInfo(packageName?: string, projectName?: string, template?: string) {
   const options: GenerateOptions<Exclude<InitOptions['template'], undefined>> = [

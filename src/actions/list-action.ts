@@ -1,23 +1,23 @@
-import type { CommandOptions } from '../helpers/type';
+import type {CommandOptions} from '../helpers/type';
 
-import { exitWithJson, fail, rethrowIfExit } from '@helpers/json-output';
-import { Logger } from '@helpers/logger';
-import { outputComponents } from '@helpers/output-info';
-import { type PackageComponent, getPackageInfo, transformPackageDetail } from '@helpers/package';
-import { EVRAUI_PACKAGES, EVRAUI_PACKAGES_LABEL } from 'src/constants/required';
+import {exitWithJson, fail, rethrowIfExit} from '@helpers/json-output';
+import {Logger} from '@helpers/logger';
+import {outputComponents} from '@helpers/output-info';
+import {type PackageComponent, getPackageInfo, transformPackageDetail} from '@helpers/package';
+import {EVRAUI_PACKAGES, EVRAUI_PACKAGES_LABEL} from 'src/constants/required';
 
-import { resolver } from '../constants/path';
+import {resolver} from '../constants/path';
 
 export async function listAction(options: CommandOptions) {
-  const { packagePath = resolver('package.json') } = options;
+  const {packagePath = resolver('package.json')} = options;
 
   try {
-    const { allDependencies, allDependenciesKeys } = getPackageInfo(packagePath);
+    const {allDependencies, allDependenciesKeys} = getPackageInfo(packagePath);
 
     const installed = EVRAUI_PACKAGES.filter((pkg) => allDependenciesKeys.has(pkg));
 
     if (!installed.length) {
-      exitWithJson({ command: 'list', ok: true, packages: [] }, 0);
+      exitWithJson({command: 'list', ok: true, packages: []}, 0);
       Logger.warn(
         `No EvraUI packages found. Run \`evraui install\` to install ${EVRAUI_PACKAGES_LABEL}.`
       );
@@ -27,8 +27,8 @@ export async function listAction(options: CommandOptions) {
 
     const components = await transformPackageDetail(installed, allDependencies);
 
-    exitWithJson({ command: 'list', ok: true, packages: components.map(toJsonPackage) }, 0);
-    outputComponents({ components, message: 'Installed EvraUI packages:\n' });
+    exitWithJson({command: 'list', ok: true, packages: components.map(toJsonPackage)}, 0);
+    outputComponents({components, message: 'Installed EvraUI packages:\n'});
   } catch (error) {
     rethrowIfExit(error);
     fail('list', `An error occurred while listing packages: ${error}`);
