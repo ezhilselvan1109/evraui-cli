@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://evraui.com">
-      <img width="20%" src="https://raw.githubusercontent.com/ezhilselvan1109/evraui/v3/apps/docs/public/icons/readme-logo.png" alt="evraui (previously nextui)" />
+      <img width="20%" src="https://raw.githubusercontent.com/ezhilselvan1109/evraui/main/apps/docs/public/icons/readme-logo.png" alt="evraui (previously nextui)" />
       <h1 align="center">EvraUI CLI</h1>
   </a>
 </p>
@@ -579,6 +579,10 @@ Contributions are always welcome!
 See [CONTRIBUTING.md](https://github.com/ezhilselvan1109/evraui-cli/blob/main/CONTRIBUTING.md) for ways to get started.
 
 Please adhere to this project's [CODE_OF_CONDUCT](https://github.com/ezhilselvan1109/evraui-cli/blob/main/CODE_OF_CONDUCT.md).
+
+## Attribution
+
+EvraUI CLI is based on [HeroUI CLI](https://github.com/heroui-inc/heroui-cli) (Copyright (c) 2024 Next UI). See [NOTICE](./NOTICE) for details.
 
 ## License
 

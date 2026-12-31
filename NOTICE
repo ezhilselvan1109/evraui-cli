@@ -1,0 +1,13 @@
+EvraUI CLI
+Copyright 2027 EvraUI contributors
+
+This project is a derivative work based on HeroUI CLI (https://github.com/heroui-inc/heroui-cli).
+
+Original work:
+Copyright (c) 2024 Next UI
+Licensed under the MIT License (see license).
+
+Modifications:
+- Rebranded package names, CLI binaries, constants, helper symbols, environment variables,
+  documentation, and repository references from HeroUI CLI to EvraUI CLI.
+- Updated docs cloning references to github.com/ezhilselvan1109/evraui (main branch).
