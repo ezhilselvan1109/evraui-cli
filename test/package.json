@@ -1,0 +1,22 @@
+{
+  "name": "heroui-cli-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "test for heroui-cli",
+  "keywords": [
+    "heroui",
+    "cli",
+    "test"
+  ],
+  "license": "MIT",
+  "author": "HeroUI",
+  "type": "module",
+  "scripts": {
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "devDependencies": {
+    "vite": "8.4.1",
+    "vitest": "4.1.12"
+  }
+}
