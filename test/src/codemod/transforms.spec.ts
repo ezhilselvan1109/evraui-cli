@@ -20,7 +20,7 @@ import {
 import {
   detectIndent,
   migrateJson,
-  migrateNextuiToHeroui
+  migrateNextuiToEvraui
 } from '../../../packages/codemod/src/helpers/actions/migrate/migrate-json';
 import {migrateLeftFiles} from '../../../packages/codemod/src/helpers/actions/migrate/migrate-left-files';
 import {migrateNextuiProvider} from '../../../packages/codemod/src/helpers/actions/migrate/migrate-nextui-provider';
@@ -50,7 +50,7 @@ describe('codemod transforms', () => {
   });
 
   function write(name: string, content: string) {
-    workspace = workspace || mkdtempSync(path.join(tmpdir(), 'heroui-codemod-'));
+    workspace = workspace || mkdtempSync(path.join(tmpdir(), 'evraui-codemod-'));
     const file = path.join(workspace, name);
 
     writeFileSync(file, content, 'utf-8');
@@ -71,27 +71,27 @@ describe('codemod transforms', () => {
     const jsx = parseSource('view.tsx', 'export const view = <NextUIProvider></NextUIProvider>;');
     const call = parseSource('call.tsx', 'nextui();');
 
-    expect(migrateImportName(named, 'nextui', 'heroui')).toBe(true);
-    expect(named?.toSource()).toContain('heroui');
-    expect(migrateImportName(defaults, 'nextui', 'heroui')).toBe(true);
-    expect(defaults?.toSource()).toContain('heroui');
-    expect(migrateImportName(required, 'nextui', 'heroui')).toBe(true);
-    expect(required?.toSource()).toContain('heroui');
-    expect(migrateImportName(requiredDefault, 'nextui', 'heroui')).toBe(true);
-    expect(requiredDefault?.toSource()).toContain('heroui');
+    expect(migrateImportName(named, 'nextui', 'evraui')).toBe(true);
+    expect(named?.toSource()).toContain('evraui');
+    expect(migrateImportName(defaults, 'nextui', 'evraui')).toBe(true);
+    expect(defaults?.toSource()).toContain('evraui');
+    expect(migrateImportName(required, 'nextui', 'evraui')).toBe(true);
+    expect(required?.toSource()).toContain('evraui');
+    expect(migrateImportName(requiredDefault, 'nextui', 'evraui')).toBe(true);
+    expect(requiredDefault?.toSource()).toContain('evraui');
     expect(
-      migrateImportName(parseSource('clean.tsx', 'const value = 1;'), 'nextui', 'heroui')
+      migrateImportName(parseSource('clean.tsx', 'const value = 1;'), 'nextui', 'evraui')
     ).toBe(false);
-    expect(migrateJSXElementName(jsx, 'NextUIProvider', 'HeroUIProvider')).toBe(true);
-    expect(jsx?.toSource()).toContain('HeroUIProvider');
-    expect(migrateCallExpressionName(call, 'nextui', 'heroui')).toBe(true);
-    expect(call?.toSource()).toContain('heroui()');
-    expect(migrateByRegex('keep @nextui-org', '@nextui-org', '@heroui')).toEqual({
+    expect(migrateJSXElementName(jsx, 'NextUIProvider', 'EvraUIProvider')).toBe(true);
+    expect(jsx?.toSource()).toContain('EvraUIProvider');
+    expect(migrateCallExpressionName(call, 'nextui', 'evraui')).toBe(true);
+    expect(call?.toSource()).toContain('evraui()');
+    expect(migrateByRegex('keep @nextui-org', '@nextui-org', '@evraui')).toEqual({
       dirtyFlag: true,
-      rawContent: 'keep @heroui'
+      rawContent: 'keep @evraui'
     });
-    expect(migrateByRegex('clean', '@nextui-org', '@heroui').dirtyFlag).toBe(false);
-    expect(migrateImportName(undefined, 'nextui', 'heroui')).toBe(false);
+    expect(migrateByRegex('clean', '@nextui-org', '@evraui').dirtyFlag).toBe(false);
+    expect(migrateImportName(undefined, 'nextui', 'evraui')).toBe(false);
   });
 
   it('rewrites import and require package names', () => {
@@ -99,15 +99,15 @@ describe('codemod transforms', () => {
     const required = parseSource('required.tsx', `const button = require('@nextui-org/react');`);
 
     expect(parsed && migrateImportPackage(parsed)).toBe(true);
-    expect(parsed?.toSource()).toContain('@heroui/react');
+    expect(parsed?.toSource()).toContain('@evraui/react');
     expect(required && migrateImportPackage(required)).toBe(true);
-    expect(required?.toSource()).toContain('@heroui/react');
+    expect(required?.toSource()).toContain('@evraui/react');
 
     const file = write('app.tsx', `import {Button} from '@nextui-org/react';`);
 
     updateStore(file, 'parsedContent', parseContent(file));
     migrateImportPackageWithPaths([file, path.join(workspace, 'missing.json')]);
-    expect(readFileSync(file, 'utf-8')).toContain('@heroui/react');
+    expect(readFileSync(file, 'utf-8')).toContain('@evraui/react');
     expect(affectedFiles.has(file)).toBe(true);
   });
 
@@ -124,8 +124,8 @@ describe('codemod transforms', () => {
   it('renames package.json dependencies and preserves indent', async () => {
     const json = {dependencies: {'@nextui-org/react': '1.0.0'}, devDependencies: {}};
 
-    migrateNextuiToHeroui(json);
-    expect(json.dependencies).toEqual({'@heroui/react': '1.0.0'});
+    migrateNextuiToEvraui(json);
+    expect(json.dependencies).toEqual({'@evraui/react': '1.0.0'});
     expect(detectIndent('{\n    "name": "app"\n}')).toBe(4);
     expect(detectIndent('{"name":"app"}')).toBe(2);
 
@@ -137,8 +137,8 @@ describe('codemod transforms', () => {
     await migrateJson([file]);
     const migrated = JSON.parse(readFileSync(file, 'utf-8'));
 
-    expect(migrated.dependencies['@heroui/react']).toBe('2.6.0');
-    expect(migrated.devDependencies['@heroui/theme']).toBe('2.6.0');
+    expect(migrated.dependencies['@evraui/react']).toBe('2.6.0');
+    expect(migrated.devDependencies['@evraui/theme']).toBe('2.6.0');
     expect(fetchPackageLatestVersion).toHaveBeenCalled();
   });
 
@@ -150,7 +150,7 @@ describe('codemod transforms', () => {
     );
 
     await migrateJson([file]);
-    expect(JSON.parse(readFileSync(file, 'utf-8')).dependencies['@heroui/react']).toBe('latest');
+    expect(JSON.parse(readFileSync(file, 'utf-8')).dependencies['@evraui/react']).toBe('latest');
   });
 
   it('exits when migrating package.json throws', async () => {
@@ -172,11 +172,11 @@ describe('codemod transforms', () => {
     migrateNpmrc([npmrc]);
     migrateLeftFiles([leftover]);
 
-    expect(readFileSync(provider, 'utf-8')).toContain('HeroUIProvider');
-    expect(readFileSync(css, 'utf-8')).toContain('--heroui-primary');
-    expect(readFileSync(npmrc, 'utf-8')).toContain('@heroui:registry');
-    expect(readFileSync(leftover, 'utf-8')).toContain('@heroui');
-    expect(readFileSync(leftover, 'utf-8')).toContain('heroui()');
+    expect(readFileSync(provider, 'utf-8')).toContain('EvraUIProvider');
+    expect(readFileSync(css, 'utf-8')).toContain('--evraui-primary');
+    expect(readFileSync(npmrc, 'utf-8')).toContain('@evraui:registry');
+    expect(readFileSync(leftover, 'utf-8')).toContain('@evraui');
+    expect(readFileSync(leftover, 'utf-8')).toContain('evraui()');
   });
 
   it('rewrites a tailwind config that still calls nextui', () => {
@@ -189,8 +189,8 @@ module.exports = {content: ["./node_modules/@nextui-org/theme/dist/**/*.{js,ts,j
 
     const next = readFileSync(file, 'utf-8');
 
-    expect(next).toContain('@heroui/theme');
-    expect(next).toContain('heroui');
+    expect(next).toContain('@evraui/theme');
+    expect(next).toContain('evraui');
     expect(affectedFiles.has(file)).toBe(true);
   });
 });

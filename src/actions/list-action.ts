@@ -4,7 +4,7 @@ import { exitWithJson, fail, rethrowIfExit } from '@helpers/json-output';
 import { Logger } from '@helpers/logger';
 import { outputComponents } from '@helpers/output-info';
 import { type PackageComponent, getPackageInfo, transformPackageDetail } from '@helpers/package';
-import { HEROUI_PACKAGES, HEROUI_PACKAGES_LABEL } from 'src/constants/required';
+import { EVRAUI_PACKAGES, EVRAUI_PACKAGES_LABEL } from 'src/constants/required';
 
 import { resolver } from '../constants/path';
 
@@ -14,12 +14,12 @@ export async function listAction(options: CommandOptions) {
   try {
     const { allDependencies, allDependenciesKeys } = getPackageInfo(packagePath);
 
-    const installed = HEROUI_PACKAGES.filter((pkg) => allDependenciesKeys.has(pkg));
+    const installed = EVRAUI_PACKAGES.filter((pkg) => allDependenciesKeys.has(pkg));
 
     if (!installed.length) {
       exitWithJson({ command: 'list', ok: true, packages: [] }, 0);
       Logger.warn(
-        `No HeroUI packages found. Run \`heroui install\` to install ${HEROUI_PACKAGES_LABEL}.`
+        `No EvraUI packages found. Run \`evraui install\` to install ${EVRAUI_PACKAGES_LABEL}.`
       );
 
       return;
@@ -28,7 +28,7 @@ export async function listAction(options: CommandOptions) {
     const components = await transformPackageDetail(installed, allDependencies);
 
     exitWithJson({ command: 'list', ok: true, packages: components.map(toJsonPackage) }, 0);
-    outputComponents({ components, message: 'Installed HeroUI packages:\n' });
+    outputComponents({ components, message: 'Installed EvraUI packages:\n' });
   } catch (error) {
     rethrowIfExit(error);
     fail('list', `An error occurred while listing packages: ${error}`);

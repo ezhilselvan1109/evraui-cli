@@ -63,7 +63,7 @@ describe('migrateAction', () => {
   });
 
   function scaffold() {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-migrate-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-migrate-'));
     process.chdir(workspace);
     writeFileSync(
       path.join(workspace, 'package.json'),
@@ -102,9 +102,9 @@ describe('migrateAction', () => {
 
     const pkg = JSON.parse(readFileSync(path.join(workspace, 'package.json'), 'utf-8'));
 
-    expect(pkg.dependencies['@heroui/react']).toBe('2.6.0');
-    expect(readFileSync(path.join(workspace, 'app.tsx'), 'utf-8')).toContain('@heroui/react');
-    expect(readFileSync(path.join(workspace, '.npmrc'), 'utf-8')).toContain('@heroui');
+    expect(pkg.dependencies['@evraui/react']).toBe('2.6.0');
+    expect(readFileSync(path.join(workspace, 'app.tsx'), 'utf-8')).toContain('@evraui/react');
+    expect(readFileSync(path.join(workspace, '.npmrc'), 'utf-8')).toContain('@evraui');
     expect(fetchPackageLatestVersion).toHaveBeenCalled();
     expect(exec).toHaveBeenCalledWith('pnpm install');
     expect(lintAffectedFiles).toHaveBeenCalled();

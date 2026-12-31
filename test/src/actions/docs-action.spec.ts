@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import {pullDocs} from '@helpers/agents-docs/heroui-agents-md';
+import {pullDocs} from '@helpers/agents-docs/evraui-agents-md';
 import {docsAction} from 'src/actions/docs-action';
 import {store} from 'src/constants/store';
 import {getConfirm, getSelect, getText} from 'src/prompts';
@@ -11,8 +11,8 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {ExitError, installExitMock} from 'test/helpers/exit';
 import {captureStdout} from 'test/helpers/stdout';
 
-vi.mock('@helpers/agents-docs/heroui-agents-md', async () => {
-  const actual = await vi.importActual('@helpers/agents-docs/heroui-agents-md');
+vi.mock('@helpers/agents-docs/evraui-agents-md', async () => {
+  const actual = await vi.importActual('@helpers/agents-docs/evraui-agents-md');
 
   return {
     ...actual,
@@ -42,7 +42,7 @@ describe('docsAction', () => {
   let workspace = '';
 
   beforeEach(() => {
-    workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-docs-action-'));
+    workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-docs-action-'));
     process.chdir(workspace);
     vi.stubEnv('XDG_CONFIG_HOME', workspace);
     vi.mocked(getConfirm).mockResolvedValue(true);
@@ -72,7 +72,7 @@ describe('docsAction', () => {
   it('writes react docs when the project already meets the requirements', async () => {
     const exit = installExitMock();
 
-    writePackage({'@heroui/react': '3.0.0', react: '19.0.0', tailwindcss: '4.0.0'});
+    writePackage({'@evraui/react': '3.0.0', react: '19.0.0', tailwindcss: '4.0.0'});
 
     await expect(docsAction({output: 'AGENTS.md', react: true, ssh: true})).rejects.toBeInstanceOf(
       ExitError
@@ -82,9 +82,9 @@ describe('docsAction', () => {
       expect.objectContaining({selection: 'react', useSsh: true})
     );
     expect(fs.readFileSync(path.join(workspace, 'AGENTS.md'), 'utf-8')).toContain(
-      'HEROUI-REACT-AGENTS-MD-START'
+      'EVRAUI-REACT-AGENTS-MD-START'
     );
-    expect(fs.readFileSync(path.join(workspace, '.gitignore'), 'utf-8')).toContain('.heroui-docs/');
+    expect(fs.readFileSync(path.join(workspace, '.gitignore'), 'utf-8')).toContain('.evraui-docs/');
   });
 
   it('prints the agents-md result as JSON', async () => {
@@ -92,7 +92,7 @@ describe('docsAction', () => {
     store.json = true;
     const read = captureStdout();
 
-    writePackage({'@heroui/react': '3.0.0', react: '19.0.0', tailwindcss: '4.0.0'});
+    writePackage({'@evraui/react': '3.0.0', react: '19.0.0', tailwindcss: '4.0.0'});
 
     await expect(docsAction({output: 'AGENTS.md', react: true})).rejects.toMatchObject({code: 0});
     expect(JSON.parse(read())).toEqual({
@@ -107,7 +107,7 @@ describe('docsAction', () => {
   it('stops when requirements are not accepted', async () => {
     const exit = installExitMock();
 
-    writePackage({'@heroui/react': '2.0.0', react: '18.0.0', tailwindcss: '3.4.0'});
+    writePackage({'@evraui/react': '2.0.0', react: '18.0.0', tailwindcss: '3.4.0'});
     vi.mocked(getConfirm).mockResolvedValue(false);
 
     await expect(docsAction({output: 'AGENTS.md', react: true})).rejects.toBeInstanceOf(ExitError);
@@ -117,7 +117,7 @@ describe('docsAction', () => {
 
   it('exits when the docs download fails', async () => {
     installExitMock();
-    writePackage({'@heroui/react': '3.0.0', react: '19.0.0'});
+    writePackage({'@evraui/react': '3.0.0', react: '19.0.0'});
     vi.mocked(pullDocs).mockResolvedValueOnce({error: 'offline', success: false});
 
     await expect(docsAction({output: 'AGENTS.md', react: true})).rejects.toMatchObject({code: 1});
@@ -126,7 +126,7 @@ describe('docsAction', () => {
   it('detects a single installed library', async () => {
     const exit = installExitMock();
 
-    writePackage({'heroui-native': '1.0.0'});
+    writePackage({'evraui-native': '1.0.0'});
 
     await expect(docsAction({output: 'AGENTS.md'})).rejects.toBeInstanceOf(ExitError);
     expect(exit.mock.calls[0]?.[0]).toBe(0);
@@ -147,7 +147,7 @@ describe('docsAction', () => {
   it('prompts when both libraries are installed and no output was given', async () => {
     const exit = installExitMock();
 
-    writePackage({'@heroui/react': '3.0.0', 'heroui-native': '1.0.0', react: '19.0.0'});
+    writePackage({'@evraui/react': '3.0.0', 'evraui-native': '1.0.0', react: '19.0.0'});
     vi.mocked(getSelect).mockResolvedValueOnce('react').mockResolvedValueOnce('__both__');
 
     await expect(docsAction({})).rejects.toBeInstanceOf(ExitError);
@@ -187,7 +187,7 @@ describe('docsAction', () => {
     expect(exit.mock.calls[0]?.[0]).toBe(0);
     expect(getConfirm).toHaveBeenCalled();
     expect(fs.readFileSync(path.join(workspace, 'AGENTS.md'), 'utf-8')).toContain(
-      'HEROUI-MIGRATION-AGENTS-MD-START'
+      'EVRAUI-MIGRATION-AGENTS-MD-START'
     );
   });
 
@@ -218,12 +218,12 @@ describe('docsAction', () => {
     expect(getSelect).not.toHaveBeenCalled();
   });
 
-  it('fails in JSON mode when HeroUI v3 requirements are not met', async () => {
+  it('fails in JSON mode when EvraUI v3 requirements are not met', async () => {
     installExitMock();
     store.json = true;
     const read = captureStdout();
 
-    writePackage({'@heroui/react': '2.0.0', react: '18.0.0', tailwindcss: '3.4.0'});
+    writePackage({'@evraui/react': '2.0.0', react: '18.0.0', tailwindcss: '3.4.0'});
 
     await expect(docsAction({output: 'AGENTS.md', react: true})).rejects.toMatchObject({code: 1});
     expect(JSON.parse(read())).toMatchObject({command: 'agents-md', ok: false});

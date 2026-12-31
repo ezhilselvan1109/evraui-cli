@@ -1,11 +1,11 @@
-import type {DocSelection} from './heroui-agents-md';
+import type {DocSelection} from './evraui-agents-md';
 
 import fs from 'node:fs';
 import path from 'node:path';
 
 import {type DocSection, collectAllFilesFromSections, groupByDirectory} from './doc-tree';
 
-export interface HerouiMdIndexData {
+export interface EvrauiMdIndexData {
   reactDocsPath?: string | undefined;
   nativeDocsPath?: string | undefined;
   migrationDocsPath?: string | undefined;
@@ -17,8 +17,8 @@ export interface HerouiMdIndexData {
   selection: DocSelection;
 }
 
-export function generateHerouiMdIndex(
-  data: HerouiMdIndexData,
+export function generateEvrauiMdIndex(
+  data: EvrauiMdIndexData,
   library: 'react' | 'native' | 'migration'
 ): string {
   const {
@@ -35,16 +35,16 @@ export function generateHerouiMdIndex(
   const parts: string[] = [];
 
   if (library === 'react') {
-    parts.push('[HeroUI React v3 Docs Index]');
+    parts.push('[EvraUI React v3 Docs Index]');
     if (reactDocsPath) parts.push(`root: ${reactDocsPath}`);
     parts.push(
-      'STOP. What you remember about HeroUI React v3 is WRONG for this project. Always search docs and read before any task.'
+      'STOP. What you remember about EvraUI React v3 is WRONG for this project. Always search docs and read before any task.'
     );
 
     const targetFile = outputFile || 'AGENTS.md';
 
     parts.push(
-      `If docs missing, run this command first: heroui agents-md --react --output ${targetFile}`
+      `If docs missing, run this command first: evraui agents-md --react --output ${targetFile}`
     );
 
     if (reactSections) {
@@ -65,16 +65,16 @@ export function generateHerouiMdIndex(
       }
     }
   } else if (library === 'native') {
-    parts.push('[HeroUI Native Docs Index]');
+    parts.push('[EvraUI Native Docs Index]');
     if (nativeDocsPath) parts.push(`root: ${nativeDocsPath}`);
     parts.push(
-      'STOP. What you remember about HeroUI Native is WRONG for this project. Always search docs and read before any task.'
+      'STOP. What you remember about EvraUI Native is WRONG for this project. Always search docs and read before any task.'
     );
 
     const targetFile = outputFile || 'AGENTS.md';
 
     parts.push(
-      `If docs missing, run this command first: heroui agents-md --native --output ${targetFile}`
+      `If docs missing, run this command first: evraui agents-md --native --output ${targetFile}`
     );
 
     if (nativeSections) {
@@ -86,17 +86,17 @@ export function generateHerouiMdIndex(
       }
     }
   } else {
-    parts.push('[HeroUI Migration Docs Index]');
+    parts.push('[EvraUI Migration Docs Index]');
     if (migrationDocsPath) parts.push(`root: ${migrationDocsPath}`);
     parts.push(
-      'STOP. Always search migration docs before migrating components from HeroUI v2 to v3.'
+      'STOP. Always search migration docs before migrating components from EvraUI v2 to v3.'
     );
     parts.push('Start with: agent-index.mdx, then follow the workflow and component guides.');
 
     const targetFile = outputFile || 'AGENTS.md';
 
     parts.push(
-      `If docs missing, run this command first: heroui agents-md --migration --output ${targetFile}`
+      `If docs missing, run this command first: evraui agents-md --migration --output ${targetFile}`
     );
 
     if (migrationSections) {
@@ -112,12 +112,12 @@ export function generateHerouiMdIndex(
   return parts.join('|');
 }
 
-const REACT_START_MARKER = '<!-- HEROUI-REACT-AGENTS-MD-START -->';
-const REACT_END_MARKER = '<!-- HEROUI-REACT-AGENTS-MD-END -->';
-const NATIVE_START_MARKER = '<!-- HEROUI-NATIVE-AGENTS-MD-START -->';
-const NATIVE_END_MARKER = '<!-- HEROUI-NATIVE-AGENTS-MD-END -->';
-const MIGRATION_START_MARKER = '<!-- HEROUI-MIGRATION-AGENTS-MD-START -->';
-const MIGRATION_END_MARKER = '<!-- HEROUI-MIGRATION-AGENTS-MD-END -->';
+const REACT_START_MARKER = '<!-- EVRAUI-REACT-AGENTS-MD-START -->';
+const REACT_END_MARKER = '<!-- EVRAUI-REACT-AGENTS-MD-END -->';
+const NATIVE_START_MARKER = '<!-- EVRAUI-NATIVE-AGENTS-MD-START -->';
+const NATIVE_END_MARKER = '<!-- EVRAUI-NATIVE-AGENTS-MD-END -->';
+const MIGRATION_START_MARKER = '<!-- EVRAUI-MIGRATION-AGENTS-MD-START -->';
+const MIGRATION_END_MARKER = '<!-- EVRAUI-MIGRATION-AGENTS-MD-END -->';
 
 function getMarkers(library: 'react' | 'native' | 'migration'): {start: string; end: string} {
   if (library === 'react') {
@@ -200,11 +200,11 @@ export interface GitignoreStatus {
   alreadyPresent: boolean;
 }
 
-const GITIGNORE_ENTRY = '.heroui-docs/';
+const GITIGNORE_ENTRY = '.evraui-docs/';
 
 export function ensureGitignoreEntry(cwd: string): GitignoreStatus {
   const gitignorePath = path.join(cwd, '.gitignore');
-  const entryRegex = /^\s*\.heroui-docs(?:\/.*)?$/;
+  const entryRegex = /^\s*\.evraui-docs(?:\/.*)?$/;
 
   let content = '';
 
@@ -219,7 +219,7 @@ export function ensureGitignoreEntry(cwd: string): GitignoreStatus {
   }
 
   const needsNewline = content.length > 0 && !content.endsWith('\n');
-  const header = content.includes('# heroui-agents-md') ? '' : '# heroui-agents-md\n';
+  const header = content.includes('# evraui-agents-md') ? '' : '# evraui-agents-md\n';
   const newContent = content + (needsNewline ? '\n' : '') + header + `${GITIGNORE_ENTRY}\n`;
 
   fs.writeFileSync(gitignorePath, newContent, 'utf-8');

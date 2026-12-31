@@ -1,8 +1,8 @@
 export const codemods = [
-  'import-heroui',
+  'import-evraui',
   'package-json-package-name',
-  'heroui-provider',
-  'tailwindcss-heroui',
+  'evraui-provider',
+  'tailwindcss-evraui',
   'css-variables',
   'npmrc'
 ] as const;

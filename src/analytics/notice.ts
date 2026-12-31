@@ -21,7 +21,7 @@ function getConfigDir(): string {
 }
 
 function getNoticePath(): string {
-  return join(getConfigDir(), 'heroui', NOTICE_FILENAME);
+  return join(getConfigDir(), 'evraui', NOTICE_FILENAME);
 }
 
 export function hasSeenNotice(): boolean {
@@ -45,7 +45,7 @@ export function markNoticeSeen(): void {
 }
 
 const NOTICE_TEXT =
-  'Anonymous usage data is collected for agents-md and design-md. Opt out: HEROUI_ANALYTICS_DISABLED=1. Learn more: https://github.com/heroui-inc/heroui-cli#analytics\n';
+  'Anonymous usage data is collected for agents-md and design-md. Opt out: EVRAUI_ANALYTICS_DISABLED=1. Learn more: https://github.com/ezhilselvan1109/evraui-cli#analytics\n';
 
 export function showAnalyticsNotice(): void {
   if (hasSeenNotice()) {

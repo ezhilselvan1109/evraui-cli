@@ -1,4 +1,4 @@
-import type {DocSelection} from '@helpers/agents-docs/heroui-agents-md';
+import type {DocSelection} from '@helpers/agents-docs/evraui-agents-md';
 import type {DesignPlatform} from '@helpers/design-md';
 import type {DesignMdOptions, DocsOptions} from '@helpers/type';
 
@@ -13,11 +13,11 @@ import {
   collectDocFiles,
   collectMigrationDocFiles,
   ensureGitignoreEntry,
-  generateHerouiMdIndex,
-  getHerouiVersions,
+  generateEvrauiMdIndex,
+  getEvrauiVersions,
   injectIntoClaudeMd,
   pullDocs
-} from '@helpers/agents-docs/heroui-agents-md';
+} from '@helpers/agents-docs/evraui-agents-md';
 import {designMdUrl, downloadDesignMd, writeDesignMd} from '@helpers/design-md';
 import {ValidationError} from '@helpers/errors';
 import {exitWithJson, fail, isJsonMode, rethrowIfExit} from '@helpers/json-output';
@@ -27,13 +27,13 @@ import {showAnalyticsNotice} from 'src/analytics/notice';
 import {getConfirm, getSelect, getText} from 'src/prompts';
 import {compareVersions} from 'src/scripts/helpers';
 
-const DOCS_DIR_NAME = '.heroui-docs';
+const DOCS_DIR_NAME = '.evraui-docs';
 
 function formatSelectionText(selection: DocSelection): string {
-  if (selection === 'react') return 'HeroUI React v3';
-  if (selection === 'native') return 'HeroUI Native';
+  if (selection === 'react') return 'EvraUI React v3';
+  if (selection === 'native') return 'EvraUI Native';
 
-  return 'HeroUI Migration (v2→v3)';
+  return 'EvraUI Migration (v2→v3)';
 }
 
 function formatSize(bytes: number): string {
@@ -50,7 +50,7 @@ function detectInstalledPackages(cwd: string): {
   hasReact: boolean;
   hasNative: boolean;
 } {
-  const versions = getHerouiVersions(cwd);
+  const versions = getEvrauiVersions(cwd);
 
   return {
     hasNative: !!versions.native,
@@ -58,8 +58,8 @@ function detectInstalledPackages(cwd: string): {
   };
 }
 
-/** First @heroui/react release of the v3 line these docs describe */
-const MIN_HEROUI_REACT_VERSION = '3.0.0';
+/** First @evraui/react release of the v3 line these docs describe */
+const MIN_EVRAUI_REACT_VERSION = '3.0.0';
 
 interface ValidationResult {
   isValid: boolean;
@@ -94,7 +94,7 @@ function validateRequirements(cwd: string, selection: DocSelection): ValidationR
 
       if (majorVersion < 4) {
         warnings.push(
-          `Tailwind CSS version ${tailwindVersion} is installed, but HeroUI v3 requires Tailwind CSS v4+.`
+          `Tailwind CSS version ${tailwindVersion} is installed, but EvraUI v3 requires Tailwind CSS v4+.`
         );
       }
     }
@@ -110,28 +110,28 @@ function validateRequirements(cwd: string, selection: DocSelection): ValidationR
 
         if (comparison < 0) {
           warnings.push(
-            `React version ${reactVersion} is installed, but HeroUI v3 requires React 19+.`
+            `React version ${reactVersion} is installed, but EvraUI v3 requires React 19+.`
           );
         }
       } else {
-        warnings.push('React is not installed. HeroUI v3 requires React 19+.');
+        warnings.push('React is not installed. EvraUI v3 requires React 19+.');
       }
 
-      // These docs describe HeroUI v3, so anything below the first v3 release is
-      // a mismatch. Only check if @heroui/react is installed.
-      const herouiReactVersion = allDeps['@heroui/react'];
+      // These docs describe EvraUI v3, so anything below the first v3 release is
+      // a mismatch. Only check if @evraui/react is installed.
+      const evrauiReactVersion = allDeps['@evraui/react'];
 
-      if (herouiReactVersion) {
+      if (evrauiReactVersion) {
         // `v` is stripped too, so a `v2.8.0` pin is compared rather than being
         // mistaken for a dist tag below
-        const cleanVersion = herouiReactVersion.replace(/^[<=>^v~]+/, '');
-        // A dist tag (`beta`, `latest`, `npm:@heroui/react@beta`, ...) always
+        const cleanVersion = evrauiReactVersion.replace(/^[<=>^v~]+/, '');
+        // A dist tag (`beta`, `latest`, `npm:@evraui/react@beta`, ...) always
         // resolves to a current release, so there is no version to compare
         const isDistTag = !/^\d/.test(cleanVersion);
 
-        if (!isDistTag && compareVersions(cleanVersion, MIN_HEROUI_REACT_VERSION) < 0) {
+        if (!isDistTag && compareVersions(cleanVersion, MIN_EVRAUI_REACT_VERSION) < 0) {
           warnings.push(
-            `@heroui/react version ${herouiReactVersion} is installed, but these docs are for HeroUI v3 and require version >= ${MIN_HEROUI_REACT_VERSION}, @beta, or @latest.`
+            `@evraui/react version ${evrauiReactVersion} is installed, but these docs are for EvraUI v3 and require version >= ${MIN_EVRAUI_REACT_VERSION}, @beta, or @latest.`
           );
         }
       }
@@ -166,13 +166,13 @@ async function confirmRequirements(cwd: string, selection: DocSelection): Promis
     throw new ValidationError(validation.warnings.join('\n'));
   }
 
-  Logger.warn('\n⚠️  HeroUI v3 requirements not met:');
+  Logger.warn('\n⚠️  EvraUI v3 requirements not met:');
   for (const warning of validation.warnings) {
     Logger.warn(`  • ${warning}`);
   }
   Logger.newLine();
   Logger.log(
-    'The downloaded documentation is for HeroUI v3 and may not be compatible with your current setup.'
+    'The downloaded documentation is for EvraUI v3 and may not be compatible with your current setup.'
   );
   Logger.newLine();
 
@@ -230,13 +230,13 @@ export async function docsAction(options: DocsOptions) {
         // Only React found - use it automatically
         selection = 'react';
         if (!isJsonMode()) {
-          Logger.log(chalk.dim('Detected @heroui/react, using HeroUI React v3 docs'));
+          Logger.log(chalk.dim('Detected @evraui/react, using EvraUI React v3 docs'));
         }
       } else if (hasNative) {
         // Only Native found - use it automatically
         selection = 'native';
         if (!isJsonMode()) {
-          Logger.log(chalk.dim('Detected heroui-native, using HeroUI Native docs'));
+          Logger.log(chalk.dim('Detected evraui-native, using EvraUI Native docs'));
         }
       } else {
         // Neither found - prompt for selection with warning
@@ -342,7 +342,7 @@ export async function docsAction(options: DocsOptions) {
       selection === 'migration' ? `./${DOCS_DIR_NAME}/migration` : undefined;
 
     // Generate index content once (reused for all output files)
-    const indexData: Parameters<typeof generateHerouiMdIndex>[0] = {
+    const indexData: Parameters<typeof generateEvrauiMdIndex>[0] = {
       outputFile: outputFiles[0], // Use first file for index generation (for display purposes)
       selection
     };
@@ -357,11 +357,11 @@ export async function docsAction(options: DocsOptions) {
 
     // Generate index content for the selected library only
     const reactIndexContent =
-      selection === 'react' ? generateHerouiMdIndex(indexData, 'react') : undefined;
+      selection === 'react' ? generateEvrauiMdIndex(indexData, 'react') : undefined;
     const nativeIndexContent =
-      selection === 'native' ? generateHerouiMdIndex(indexData, 'native') : undefined;
+      selection === 'native' ? generateEvrauiMdIndex(indexData, 'native') : undefined;
     const migrationIndexContent =
-      selection === 'migration' ? generateHerouiMdIndex(indexData, 'migration') : undefined;
+      selection === 'migration' ? generateEvrauiMdIndex(indexData, 'migration') : undefined;
 
     // Write to all output files
     const gitignoreResult = ensureGitignoreEntry(cwd);
@@ -420,7 +420,7 @@ export async function docsAction(options: DocsOptions) {
       Logger.log(
         `  • The index in ${chalk.bold(outputFiles[0])} helps assistants find relevant documentation`
       );
-      Logger.log(`  • Run ${chalk.bold('heroui agents-md')} again to update docs`);
+      Logger.log(`  • Run ${chalk.bold('evraui agents-md')} again to update docs`);
       Logger.newLine();
     }
 
@@ -464,7 +464,7 @@ export async function docsAction(options: DocsOptions) {
       1
     );
     Logger.newLine();
-    Logger.prefix('error', '❌ Failed to download HeroUI documentation');
+    Logger.prefix('error', '❌ Failed to download EvraUI documentation');
     Logger.log(error instanceof Error ? error.message : String(error));
     if (error instanceof Error && error.stack) {
       Logger.grey(error.stack);
@@ -506,8 +506,8 @@ export async function designMdAction(options: DesignMdOptions) {
         }
 
         const selected = await getSelect('Select design guidance to download', [
-          {title: 'HeroUI React', value: 'react'},
-          {title: 'HeroUI Native', value: 'native'}
+          {title: 'EvraUI React', value: 'react'},
+          {title: 'EvraUI Native', value: 'native'}
         ]);
 
         if (selected === undefined) {
@@ -545,7 +545,7 @@ export async function designMdAction(options: DesignMdOptions) {
     await shutdown();
     exitWithJson({command: 'design-md', ok: true, outputFile, selection, sourceUrl}, 0);
     Logger.success(
-      `Saved HeroUI ${selection === 'react' ? 'React' : 'Native'} design guidance to ${outputFile}`
+      `Saved EvraUI ${selection === 'react' ? 'React' : 'Native'} design guidance to ${outputFile}`
     );
     Logger.log('Add a reference in AGENTS.md, CLAUDE.md, or your editor rules:');
     const reference = path.relative(cwd, outputFile).split(path.sep).join('/');
@@ -578,14 +578,14 @@ function cancelDocs(command: 'agents-md' | 'design-md' = 'agents-md'): never {
 
 async function promptForLibrarySelection(neitherFound: boolean = false): Promise<DocSelection> {
   if (neitherFound && !isJsonMode()) {
-    Logger.warn('Neither @heroui/react nor heroui-native is installed in this project.');
+    Logger.warn('Neither @evraui/react nor evraui-native is installed in this project.');
     Logger.newLine();
   }
 
   const selection = await getSelect('Select docs to include', [
-    {title: 'HeroUI React v3', value: 'react'},
-    {title: 'HeroUI Native', value: 'native'},
-    {title: 'HeroUI Migration (v2→v3)', value: 'migration'}
+    {title: 'EvraUI React v3', value: 'react'},
+    {title: 'EvraUI Native', value: 'native'},
+    {title: 'EvraUI Migration (v2→v3)', value: 'migration'}
   ]);
 
   if (selection === undefined) {
@@ -600,8 +600,8 @@ async function promptForOptions(neitherFound?: boolean): Promise<{
   targetFiles: string[];
 }> {
   if (!isJsonMode()) {
-    Logger.log(chalk.cyan('HeroUI Documentation for AI Agents'));
-    Logger.info('Download the latest HeroUI documentation for AI agents to the current project\n');
+    Logger.log(chalk.cyan('EvraUI Documentation for AI Agents'));
+    Logger.info('Download the latest EvraUI documentation for AI agents to the current project\n');
   }
 
   const selection = await promptForLibrarySelection(neitherFound ?? false);

@@ -37,7 +37,7 @@ describe('listAction', () => {
   });
 
   function writePackage(pkg: unknown) {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-list-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-list-'));
     const packagePath = path.join(workspace, 'package.json');
 
     writeFileSync(packagePath, JSON.stringify(pkg), 'utf-8');
@@ -45,13 +45,13 @@ describe('listAction', () => {
     return packagePath;
   }
 
-  it('warns when no HeroUI packages are installed', async () => {
+  it('warns when no EvraUI packages are installed', async () => {
     const warn = vi.spyOn(Logger, 'warn').mockImplementation(() => {});
 
     await expect(
       listAction({packagePath: writePackage({dependencies: {}})})
     ).resolves.toBeUndefined();
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('No HeroUI packages'));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('No EvraUI packages'));
   });
 
   it('prints installed packages as JSON', async () => {
@@ -61,7 +61,7 @@ describe('listAction', () => {
 
     await expect(
       listAction({
-        packagePath: writePackage({dependencies: {'@heroui/react': '^3.0.0'}})
+        packagePath: writePackage({dependencies: {'@evraui/react': '^3.0.0'}})
       })
     ).rejects.toMatchObject({code: 0});
     expect(JSON.parse(read())).toEqual({
@@ -72,7 +72,7 @@ describe('listAction', () => {
           description: 'docs',
           docs: 'docs',
           latest: '3.2.0',
-          package: '@heroui/react',
+          package: '@evraui/react',
           version: '3.0.0'
         }
       ]
@@ -84,7 +84,7 @@ describe('listAction', () => {
 
     await expect(
       listAction({
-        packagePath: writePackage({dependencies: {'@heroui/react': '^3.0.0'}})
+        packagePath: writePackage({dependencies: {'@evraui/react': '^3.0.0'}})
       })
     ).rejects.toMatchObject({code: 0});
   });
@@ -96,7 +96,7 @@ describe('listAction', () => {
 
     await expect(
       listAction({
-        packagePath: writePackage({dependencies: {'@heroui/react': '^3.0.0'}})
+        packagePath: writePackage({dependencies: {'@evraui/react': '^3.0.0'}})
       })
     ).rejects.toMatchObject({code: 1});
     expect(error).toHaveBeenCalled();

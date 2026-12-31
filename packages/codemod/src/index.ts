@@ -8,12 +8,12 @@ import {migrateAction} from './actions/migrate-action';
 import {handleCodemodParseError, runCodemodPreAction} from './program';
 import {codemods} from './types';
 
-const heroui = new Command();
+const evraui = new Command();
 
-heroui
+evraui
   .name(pkg.name)
   .usage('[command]')
-  .description(getCommandDescAndLog(`\nHeroUI Codemod v${pkg.version}\n`, pkg.description))
+  .description(getCommandDescAndLog(`\nEvraUI Codemod v${pkg.version}\n`, pkg.description))
   .version(pkg.version, '-v, --version', 'Output the current version')
   .helpOption('-h, --help', 'Display help for command')
   .argument('[codemod]', `Specify which codemod to run\nCodemods: ${codemods.join(', ')}`)
@@ -22,16 +22,16 @@ heroui
   .option('-f, --format', 'Format the affected files with Prettier')
   .action(codemodAction);
 
-heroui
+evraui
   .command('migrate')
-  .description('Migrates your codebase to use the heroui')
+  .description('Migrates your codebase to use the evraui')
   .argument('[projectPath]', 'Path to the project to migrate')
   .action(migrateAction);
 
-heroui.hook('preAction', async (command) => {
+evraui.hook('preAction', async (command) => {
   await runCodemodPreAction(command);
 });
 
-heroui.parseAsync(process.argv).catch(async (reason) => {
+evraui.parseAsync(process.argv).catch(async (reason) => {
   await handleCodemodParseError(reason);
 });

@@ -13,21 +13,21 @@ interface RoutesConfig {
 }
 
 /**
- * Locale-prefixed root for documentation content in the heroui repo.
+ * Locale-prefixed root for documentation content in the evraui repo.
  * Docs were moved under `en/` (with a sibling `cn/`) for i18n on the v3 branch.
  */
 const DOCS_CONTENT_ROOT = 'apps/docs/content/docs/en';
 
 /**
- * Checkout of the heroui repo to sync into. Defaults to a sibling `heroui/`
+ * Checkout of the evraui repo to sync into. Defaults to a sibling `evraui/`
  * directory inside the current working directory.
  */
-const HEROUI_REPO = process.env['HEROUI_REPO_PATH'] ?? 'heroui';
+const EVRAUI_REPO = process.env['EVRAUI_REPO_PATH'] ?? 'evraui';
 
 function readTarget(path: string, description: string): string {
   if (!existsSync(path)) {
     throw new Error(
-      `Cannot sync ${description}: "${path}" does not exist. Check out the heroui repo next to this one, or point HEROUI_REPO_PATH at it.`
+      `Cannot sync ${description}: "${path}" does not exist. Check out the evraui repo next to this one, or point EVRAUI_REPO_PATH at it.`
     );
   }
 
@@ -36,11 +36,11 @@ function readTarget(path: string, description: string): string {
 
 export function syncDocs() {
   const docs = readFileSync(resolver('README.md'), 'utf-8');
-  const matchDocs = docs.match(/(?<=Usage: heroui \[command]\n\n)[\W\w]+(?=## Documentation)/)?.[0];
+  const matchDocs = docs.match(/(?<=Usage: evraui \[command]\n\n)[\W\w]+(?=## Documentation)/)?.[0];
 
-  const targetPath = resolver(`${HEROUI_REPO}/${DOCS_CONTENT_ROOT}/api-references/cli-api.mdx`);
+  const targetPath = resolver(`${EVRAUI_REPO}/${DOCS_CONTENT_ROOT}/api-references/cli-api.mdx`);
   const targetDocs = readTarget(targetPath, 'the CLI API reference');
-  const replaceTargetDocs = targetDocs.replace(/(?<=Usage: heroui \[command])[\W\w]+/, '');
+  const replaceTargetDocs = targetDocs.replace(/(?<=Usage: evraui \[command])[\W\w]+/, '');
   let writeDocs = `${replaceTargetDocs}\n\n${matchDocs?.replace(/\n$/, '')}`;
 
   writeDocs = writeDocs.replaceAll(/```bash/g, '```codeBlock bash');
@@ -51,7 +51,7 @@ export function syncDocs() {
 }
 
 function syncApiRoutes() {
-  const targetPath = resolver(`${HEROUI_REPO}/apps/docs/config/routes.json`);
+  const targetPath = resolver(`${EVRAUI_REPO}/apps/docs/config/routes.json`);
   const targetDocs = JSON.parse(readTarget(targetPath, 'the docs routes config')) as RoutesConfig;
 
   targetDocs.routes.forEach((route) => {

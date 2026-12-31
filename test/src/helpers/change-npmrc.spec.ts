@@ -15,7 +15,7 @@ describe('changeNpmrc', () => {
   });
 
   it('creates an npmrc that enables the package lock', () => {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-npmrc-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-npmrc-'));
     const file = path.join(workspace, '.npmrc');
 
     changeNpmrc(file);
@@ -24,7 +24,7 @@ describe('changeNpmrc', () => {
   });
 
   it('replaces an existing package-lock setting', () => {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-npmrc-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-npmrc-'));
     const file = path.join(workspace, '.npmrc');
 
     writeFileSync(file, 'package-lock=false\nregistry=https://example.com\n', 'utf-8');
@@ -34,7 +34,7 @@ describe('changeNpmrc', () => {
   });
 
   it('inserts a newline before appending to a file that does not end with one', () => {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-npmrc-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-npmrc-'));
     const file = path.join(workspace, '.npmrc');
 
     writeFileSync(file, 'fund=false', 'utf-8');

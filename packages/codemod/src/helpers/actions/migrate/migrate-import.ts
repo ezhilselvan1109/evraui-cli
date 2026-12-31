@@ -1,6 +1,6 @@
 import jscodeshift from 'jscodeshift';
 
-import {HEROUI_PREFIX, NEXTUI_PREFIX} from '../../../constants/prefix';
+import {EVRAUI_PREFIX, NEXTUI_PREFIX} from '../../../constants/prefix';
 import {
   type StoreObject,
   getStore,
@@ -12,8 +12,8 @@ import {
  * Migrate the import package will directly write the file
  * @example
  * migrateImportPackage(['xxx']);
- * import {xxx} from '@nextui-org/theme'; -> import {xxx} from '@heroui/theme';
- * const {xxx} = require('@nextui-org/theme'); -> const {xxx} = require('@heroui/theme');
+ * import {xxx} from '@nextui-org/theme'; -> import {xxx} from '@evraui/theme';
+ * const {xxx} = require('@nextui-org/theme'); -> const {xxx} = require('@evraui/theme');
  */
 export function migrateImportPackageWithPaths(paths: string[]) {
   for (const path of paths) {
@@ -47,7 +47,7 @@ export function migrateImportPackage(parsedContent: NonNullable<StoreObject['par
     const importValue = path.node.source.value;
 
     if (importValue && importValue.toString().includes(NEXTUI_PREFIX)) {
-      path.node.source.value = importValue.toString().replaceAll(NEXTUI_PREFIX, HEROUI_PREFIX);
+      path.node.source.value = importValue.toString().replaceAll(NEXTUI_PREFIX, EVRAUI_PREFIX);
       dirtyFlag = true;
     }
   });
@@ -68,7 +68,7 @@ export function migrateImportPackage(parsedContent: NonNullable<StoreObject['par
           requireArg.type === 'StringLiteral' &&
           requireArg.value.includes(NEXTUI_PREFIX)
         ) {
-          requireArg.value = requireArg.value.replaceAll(NEXTUI_PREFIX, HEROUI_PREFIX);
+          requireArg.value = requireArg.value.replaceAll(NEXTUI_PREFIX, EVRAUI_PREFIX);
           dirtyFlag = true;
         }
       });

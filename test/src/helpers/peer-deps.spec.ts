@@ -10,15 +10,15 @@ vi.mock('src/scripts/cache/cache', () => ({
 describe('collectPeerDependencies', () => {
   it('de-duplicates peers and skips excluded names', async () => {
     getCacheExecData.mockImplementation(async (cmd: string) => {
-      if (cmd.includes('@heroui/react')) {
-        return JSON.stringify({'@heroui/styles': '^3.0.0', react: '>=19.0.0'});
+      if (cmd.includes('@evraui/react')) {
+        return JSON.stringify({'@evraui/styles': '^3.0.0', react: '>=19.0.0'});
       }
 
       return JSON.stringify({react: '>=19.0.0', typescript: '^5.0.0'});
     });
 
     await expect(
-      collectPeerDependencies(['@heroui/react', '@heroui/styles'], ['@heroui/styles'])
+      collectPeerDependencies(['@evraui/react', '@evraui/styles'], ['@evraui/styles'])
     ).resolves.toEqual([
       ['react', '>=19.0.0'],
       ['typescript', '^5.0.0']
@@ -28,6 +28,6 @@ describe('collectPeerDependencies', () => {
   it('ignores invalid peer JSON', async () => {
     getCacheExecData.mockResolvedValueOnce('not-json');
 
-    await expect(collectPeerDependencies(['@heroui/react'])).resolves.toEqual([]);
+    await expect(collectPeerDependencies(['@evraui/react'])).resolves.toEqual([]);
   });
 });

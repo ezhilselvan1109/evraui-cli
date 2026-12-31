@@ -13,7 +13,7 @@ import {collectPeerDependencies, resolvePeerVersion} from '@helpers/peer-deps';
 import {getUpgradeVersion} from '@helpers/upgrade';
 import {getVersionAndMode, strip, transformPeerVersion} from '@helpers/utils';
 import {resolver} from 'src/constants/path';
-import {HEROUI_PACKAGES, HEROUI_PACKAGES_LABEL} from 'src/constants/required';
+import {EVRAUI_PACKAGES, EVRAUI_PACKAGES_LABEL} from 'src/constants/required';
 import {store} from 'src/constants/store';
 import {getSelect} from 'src/prompts';
 import {compareVersions} from 'src/scripts/helpers';
@@ -52,14 +52,14 @@ export async function installAction(options: CommandOptions) {
 
   const {allDependencies, allDependenciesKeys} = getPackageInfo(packagePath);
 
-  const missing = HEROUI_PACKAGES.filter((pkg) => !allDependenciesKeys.has(pkg));
+  const missing = EVRAUI_PACKAGES.filter((pkg) => !allDependenciesKeys.has(pkg));
 
   if (!missing.length) {
     exitWithJson(
-      {alreadyInstalled: true, command: 'install', ok: true, packages: [...HEROUI_PACKAGES]},
+      {alreadyInstalled: true, command: 'install', ok: true, packages: [...EVRAUI_PACKAGES]},
       0
     );
-    Logger.success(`✅ ${HEROUI_PACKAGES_LABEL} are already installed`);
+    Logger.success(`✅ ${EVRAUI_PACKAGES_LABEL} are already installed`);
     process.exit(0);
   }
 
@@ -134,6 +134,6 @@ export async function installAction(options: CommandOptions) {
     0
   );
   Logger.newLine();
-  Logger.success(`✅ ${HEROUI_PACKAGES_LABEL} installed successfully`);
+  Logger.success(`✅ ${EVRAUI_PACKAGES_LABEL} installed successfully`);
   process.exit(0);
 }

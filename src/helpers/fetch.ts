@@ -38,7 +38,7 @@ export async function downloadTemplate(root: string, url: string) {
       // rename across volumes fails with EXDEV. A retry must not merge into
       // files left by a failed attempt, and it must not delete a directory
       // the user already had.
-      const staging = mkdtempSync(join(root, '.heroui-template-'));
+      const staging = mkdtempSync(join(root, '.evraui-template-'));
       const moved: string[] = [];
 
       try {

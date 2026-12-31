@@ -101,8 +101,8 @@ describe('analytics', () => {
     expect(getAnalytics()).toBeNull();
     await shutdown();
 
-    vi.stubEnv('HEROUI_ANALYTICS_DISABLED', 'true');
-    vi.stubGlobal('__HEROUI_CLI_POSTHOG_KEY__', 'phc_test');
+    vi.stubEnv('EVRAUI_ANALYTICS_DISABLED', 'true');
+    vi.stubGlobal('__EVRAUI_CLI_POSTHOG_KEY__', 'phc_test');
     vi.resetModules();
 
     const disabled = await import('src/analytics');
@@ -112,7 +112,7 @@ describe('analytics', () => {
   });
 
   it('records that the notice was shown under XDG_CONFIG_HOME', () => {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-notice-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-notice-'));
     vi.stubEnv('XDG_CONFIG_HOME', workspace);
     const log = vi.spyOn(Logger, 'log').mockImplementation(() => {});
 

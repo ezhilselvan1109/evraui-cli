@@ -12,7 +12,7 @@ const runEnvinfo = vi.hoisted(() =>
       },
       System: {CPU: 'arm64', OS: 'macOS'},
       npmPackages: {
-        '@heroui/react': {installed: '3.0.0', wanted: '^3.0.0'},
+        '@evraui/react': {installed: '3.0.0', wanted: '^3.0.0'},
         tailwindcss: {installed: '4.0.0', wanted: '^4.0.0'}
       }
     })
@@ -28,9 +28,9 @@ vi.mock('envinfo', () => ({
 function component(overrides: Partial<PackageComponent> = {}): PackageComponent {
   return {
     description: 'Button',
-    docs: 'https://heroui.com',
-    name: '@heroui/react',
-    package: '@heroui/react',
+    docs: 'https://evraui.com',
+    name: '@evraui/react',
+    package: '@evraui/react',
     peerDependencies: {},
     status: 'stable',
     style: '',
@@ -57,7 +57,7 @@ describe('output-info', () => {
 
     outputComponents({
       commandName: 'list',
-      components: [component(), component({package: '@heroui/styles', version: '1.0.0'})],
+      components: [component(), component({package: '@evraui/styles', version: '1.0.0'})],
       message: 'Installed\n'
     });
 
@@ -80,14 +80,14 @@ describe('output-info', () => {
     expect(printed).not.toContain('.nvm');
     expect(printed).not.toContain('Managers:');
     expect(printed).not.toContain('Not Found');
-    expect(printed).toContain('@heroui/react');
+    expect(printed).toContain('@evraui/react');
     expect(printed).toContain('3.0.0');
     expect(printed).toContain('tailwindcss');
     expect(printed).not.toContain('^3.0.0');
     expect(runEnvinfo).toHaveBeenCalledWith(
       expect.objectContaining({
         npmPackages:
-          '{@heroui/*,react-aria,react-aria-components,@react-aria/*,@internationalized/date,tailwindcss}'
+          '{@evraui/*,react-aria,react-aria-components,@react-aria/*,@internationalized/date,tailwindcss}'
       }),
       {json: true, showNotFound: false}
     );

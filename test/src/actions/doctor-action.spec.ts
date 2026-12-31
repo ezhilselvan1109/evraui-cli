@@ -42,13 +42,13 @@ describe('doctorAction', () => {
     devDependencies?: Record<string, string>;
   }) {
     if (workspace) rmSync(workspace, {force: true, recursive: true});
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-doctor-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-doctor-'));
     const packagePath = path.join(workspace, 'package.json');
 
     writeFileSync(packagePath, JSON.stringify(pkg), 'utf-8');
     for (const [name, version] of Object.entries({...pkg.devDependencies, ...pkg.dependencies})) {
       installPackage(name, {
-        peerDependencies: name === '@heroui/react' ? peerDependencies : {},
+        peerDependencies: name === '@evraui/react' ? peerDependencies : {},
         version: version.startsWith('^') || version.startsWith('~') ? version.slice(1) : version
       });
     }
@@ -71,7 +71,7 @@ describe('doctorAction', () => {
     writeFileSync(path.join(directory, 'index.js'), '');
   }
 
-  it('fails when no HeroUI packages are installed', async () => {
+  it('fails when no EvraUI packages are installed', async () => {
     installExitMock();
 
     await expect(
@@ -89,7 +89,7 @@ describe('doctorAction', () => {
     await expect(
       doctorAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0', tailwindcss: '^4.0.0'}
+          dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0', tailwindcss: '^4.0.0'}
         })
       })
     ).rejects.toMatchObject({code: 0});
@@ -106,7 +106,7 @@ describe('doctorAction', () => {
     await expect(
       doctorAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0', tailwindcss: '^4.0.0'}
+          dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0', tailwindcss: '^4.0.0'}
         })
       })
     ).resolves.toBeUndefined();
@@ -124,8 +124,8 @@ describe('doctorAction', () => {
         doctorAction({
           packagePath: writePackage({
             dependencies: {
-              '@heroui/react': '3.0.0',
-              '@heroui/styles': '3.0.0',
+              '@evraui/react': '3.0.0',
+              '@evraui/styles': '3.0.0',
               tailwindcss: '^4.0.0'
             }
           })
@@ -146,7 +146,7 @@ describe('doctorAction', () => {
       await expect(
         doctorAction({
           packagePath: writePackage({
-            dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0'},
+            dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0'},
             devDependencies: {tailwindcss: '^4.0.0'}
           })
         })
@@ -162,12 +162,12 @@ describe('doctorAction', () => {
     await expect(
       doctorAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0'}
+          dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0'}
         })
       })
     ).rejects.toMatchObject({code: 1});
     expect(log).toHaveBeenCalledWith('Tailwind CSS is not installed.');
-    expect(log).toHaveBeenCalledWith('HeroUI v3 requires Tailwind CSS v4.');
+    expect(log).toHaveBeenCalledWith('EvraUI v3 requires Tailwind CSS v4.');
     expect(log).toHaveBeenCalledWith('Install it with: npm install tailwindcss@^4');
   });
 
@@ -181,7 +181,7 @@ describe('doctorAction', () => {
     await expect(
       doctorAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0'}
+          dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0'}
         })
       })
     ).rejects.toMatchObject({code: 1});
@@ -196,7 +196,7 @@ describe('doctorAction', () => {
         },
         {level: 'error', name: 'missingTailwindCSS', packages: ['tailwindcss']},
         {
-          dependencies: ['react (>=19.0.0, required by: @heroui/react)'],
+          dependencies: ['react (>=19.0.0, required by: @evraui/react)'],
           level: 'error',
           name: 'missingDependencies'
         }
@@ -214,13 +214,13 @@ describe('doctorAction', () => {
     await expect(
       doctorAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0', tailwindcss: '^3.0.0'}
+          dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0', tailwindcss: '^3.0.0'}
         })
       })
     ).rejects.toMatchObject({code: 1});
     expect(JSON.parse(read()).issues).toEqual([
       {
-        dependencies: ['tailwindcss (>=4.0.0, required by: @heroui/react, installed: 3.0.0)'],
+        dependencies: ['tailwindcss (>=4.0.0, required by: @evraui/react, installed: 3.0.0)'],
         level: 'error',
         name: 'incompatibleDependencies'
       }
@@ -230,7 +230,7 @@ describe('doctorAction', () => {
   it('accepts automatically installed peers absent from package.json without registry requests', async () => {
     peerDependencies = {react: '^19.0.0'};
     const packagePath = writePackage({
-      dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0', tailwindcss: '^4.0.0'}
+      dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0', tailwindcss: '^4.0.0'}
     });
 
     installPackage('react', {version: '19.2.0'});
@@ -240,10 +240,10 @@ describe('doctorAction', () => {
 
   it('ignores absent optional peers', async () => {
     const packagePath = writePackage({
-      dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0', tailwindcss: '^4.0.0'}
+      dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0', tailwindcss: '^4.0.0'}
     });
 
-    installPackage('@heroui/react', {
+    installPackage('@evraui/react', {
       peerDependencies: {react: '^19.0.0'},
       peerDependenciesMeta: {react: {optional: true}},
       version: '3.0.0'
@@ -255,10 +255,10 @@ describe('doctorAction', () => {
     'reports installed optional peer %s outside the full range as incompatible',
     async (version) => {
       const packagePath = writePackage({
-        dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0', tailwindcss: '^4.0.0'}
+        dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0', tailwindcss: '^4.0.0'}
       });
 
-      installPackage('@heroui/react', {
+      installPackage('@evraui/react', {
         peerDependencies: {react: '>=19.0.0 <20.0.0'},
         peerDependenciesMeta: {react: {optional: true}},
         version: '3.0.0'
@@ -280,8 +280,8 @@ describe('doctorAction', () => {
     peerDependencies = {react: '^18.0.0 || ^19.0.0'};
     const packagePath = writePackage({
       dependencies: {
-        '@heroui/react': '3.0.0',
-        '@heroui/styles': '3.0.0',
+        '@evraui/react': '3.0.0',
+        '@evraui/styles': '3.0.0',
         react: '^18.0.0',
         tailwindcss: '^4.0.0'
       }
@@ -295,8 +295,8 @@ describe('doctorAction', () => {
     peerDependencies = {react: '^19.0.0'};
     const packagePath = writePackage({
       dependencies: {
-        '@heroui/react': '3.0.0',
-        '@heroui/styles': '3.0.0',
+        '@evraui/react': '3.0.0',
+        '@evraui/styles': '3.0.0',
         react: '^19.0.0',
         tailwindcss: '^4.0.0'
       }
@@ -308,7 +308,7 @@ describe('doctorAction', () => {
 
     await expect(doctorAction({packagePath})).rejects.toMatchObject({code: 1});
     expect(log).toHaveBeenCalledWith(
-      'Required peer dependencies could not be resolved from the installed HeroUI packages:'
+      'Required peer dependencies could not be resolved from the installed EvraUI packages:'
     );
   });
 
@@ -316,14 +316,14 @@ describe('doctorAction', () => {
     peerDependencies = {react: '^19.0.0'};
     const packagePath = writePackage({
       dependencies: {
-        '@heroui/react': '3.0.0',
-        '@heroui/styles': '3.0.0',
+        '@evraui/react': '3.0.0',
+        '@evraui/styles': '3.0.0',
         react: '19.2.0',
         tailwindcss: '^4.0.0'
       }
     });
 
-    installPackage('@heroui/styles', {peerDependencies: {react: '^18.0.0'}, version: '3.0.0'});
+    installPackage('@evraui/styles', {peerDependencies: {react: '^18.0.0'}, version: '3.0.0'});
     installExitMock();
     store.json = true;
     const read = captureStdout();
@@ -331,30 +331,30 @@ describe('doctorAction', () => {
     await expect(doctorAction({packagePath})).rejects.toMatchObject({code: 1});
     expect(JSON.parse(read()).issues).toEqual([
       {
-        dependencies: ['react (^18.0.0, required by: @heroui/styles, installed: 19.2.0)'],
+        dependencies: ['react (^18.0.0, required by: @evraui/styles, installed: 19.2.0)'],
         level: 'error',
         name: 'incompatibleDependencies'
       }
     ]);
   });
 
-  it('resolves peers from the real location of a symlinked HeroUI package', async () => {
+  it('resolves peers from the real location of a symlinked EvraUI package', async () => {
     const packagePath = writePackage({
-      dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0', react: '18.0.0'}
+      dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0', react: '18.0.0'}
     });
-    const virtualRoot = path.join(workspace, 'node_modules/.pnpm/heroui');
+    const virtualRoot = path.join(workspace, 'node_modules/.pnpm/evraui');
 
     installPackage(
-      '@heroui/react',
+      '@evraui/react',
       {peerDependencies: {react: '^19.0.0', tailwindcss: '^4.0.0'}, version: '3.0.0'},
       virtualRoot
     );
     installPackage('react', {version: '19.2.0'}, virtualRoot);
     installPackage('tailwindcss', {version: '4.0.0'}, virtualRoot);
-    rmSync(path.join(workspace, 'node_modules/@heroui/react'), {recursive: true});
+    rmSync(path.join(workspace, 'node_modules/@evraui/react'), {recursive: true});
     symlinkSync(
-      path.join(virtualRoot, 'node_modules/@heroui/react'),
-      path.join(workspace, 'node_modules/@heroui/react')
+      path.join(virtualRoot, 'node_modules/@evraui/react'),
+      path.join(workspace, 'node_modules/@evraui/react')
     );
     await expect(doctorAction({packagePath})).resolves.toBeUndefined();
   });
@@ -362,7 +362,7 @@ describe('doctorAction', () => {
   it('resolves hoisted packages relative to a supplied project directory', async () => {
     peerDependencies = {react: '^19.0.0'};
     writePackage({
-      dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0', tailwindcss: '^4.0.0'}
+      dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0', tailwindcss: '^4.0.0'}
     });
     installPackage('react', {version: '19.2.0'});
     const project = path.join(workspace, 'apps/web');
@@ -370,13 +370,13 @@ describe('doctorAction', () => {
     mkdirSync(project, {recursive: true});
     writeFileSync(
       path.join(project, 'package.json'),
-      JSON.stringify({dependencies: {'@heroui/react': '3.0.0'}})
+      JSON.stringify({dependencies: {'@evraui/react': '3.0.0'}})
     );
     await expect(doctorAction({packagePath: project})).resolves.toBeUndefined();
   });
 
-  it('does not treat declared HeroUI packages as installed', async () => {
-    const packagePath = writePackage({dependencies: {'@heroui/react': '3.0.0'}});
+  it('does not treat declared EvraUI packages as installed', async () => {
+    const packagePath = writePackage({dependencies: {'@evraui/react': '3.0.0'}});
 
     rmSync(path.join(workspace, 'node_modules'), {recursive: true});
     installExitMock();
@@ -391,7 +391,7 @@ describe('doctorAction', () => {
     await expect(
       doctorAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0', tailwindcss: '^4.0.0'}
+          dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0', tailwindcss: '^4.0.0'}
         })
       })
     ).rejects.toMatchObject({code: 1});
@@ -406,7 +406,7 @@ describe('doctorAction', () => {
     await expect(
       doctorAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '3.0.0', react: '18.0.0'}
+          dependencies: {'@evraui/react': '3.0.0', react: '18.0.0'}
         })
       })
     ).rejects.toMatchObject({code: 1});
@@ -416,7 +416,7 @@ describe('doctorAction', () => {
     await expect(
       doctorAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0', tailwindcss: '^4.0.0'}
+          dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0', tailwindcss: '^4.0.0'}
         })
       })
     ).rejects.toMatchObject({code: 1});

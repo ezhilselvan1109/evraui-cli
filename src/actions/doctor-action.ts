@@ -12,7 +12,7 @@ import {Logger, type PrefixLogType} from '@helpers/logger';
 import {getPackageInfo} from '@helpers/package';
 import {strip} from '@helpers/utils';
 import {resolver} from 'src/constants/path';
-import {DOCS_INSTALLED, HEROUI_PACKAGES, TAILWINDCSS} from 'src/constants/required';
+import {DOCS_INSTALLED, EVRAUI_PACKAGES, TAILWINDCSS} from 'src/constants/required';
 
 import pkg from '../../package.json';
 
@@ -29,7 +29,7 @@ export async function doctorAction(options: DoctorCommandOptions) {
   const projectPackagePath = statSync(packagePath).isDirectory()
     ? resolve(packagePath, 'package.json')
     : resolve(packagePath);
-  const installed = HEROUI_PACKAGES.flatMap((name) => {
+  const installed = EVRAUI_PACKAGES.flatMap((name) => {
     const installedPackage = getInstalledPackage(name, projectPackagePath);
 
     return installedPackage ? [{name, ...installedPackage}] : [];
@@ -37,8 +37,8 @@ export async function doctorAction(options: DoctorCommandOptions) {
 
   if (!installed.length) {
     const message = `❌ No ${chalk.underline(
-      'HeroUI packages'
-    )} found in your project. Please consult the installation guide at: https://heroui.com/docs/react/getting-started/quick-start`;
+      'EvraUI packages'
+    )} found in your project. Please consult the installation guide at: https://evraui.com/docs/react/getting-started/quick-start`;
 
     exitWithJson({command: 'doctor', error: strip(message), ok: false}, 1);
     Logger.prefix('error', message);
@@ -70,7 +70,7 @@ export async function doctorAction(options: DoctorCommandOptions) {
       name: 'unsupportedNodeVersion',
       outputFn: () => {
         Logger.log(
-          `Node.js v${nodeVersion} detected, but HeroUI CLI requires Node.js ${requiredNodeVersion}.`
+          `Node.js v${nodeVersion} detected, but EvraUI CLI requires Node.js ${requiredNodeVersion}.`
         );
         Logger.newLine();
         Logger.log('Upgrade Node.js: https://nodejs.org/');
@@ -93,7 +93,7 @@ export async function doctorAction(options: DoctorCommandOptions) {
       name: 'missingTailwindCSS',
       outputFn: () => {
         Logger.log('Tailwind CSS is not installed.');
-        Logger.log('HeroUI v3 requires Tailwind CSS v4.');
+        Logger.log('EvraUI v3 requires Tailwind CSS v4.');
         Logger.newLine();
         Logger.log(`Install it with: npm install ${TAILWINDCSS}@^4`);
         Logger.log(`See: ${chalk.underline(DOCS_INSTALLED)}`);
@@ -101,24 +101,24 @@ export async function doctorAction(options: DoctorCommandOptions) {
     });
   }
 
-  const missing = HEROUI_PACKAGES.filter((pkg) => !installed.some(({name}) => name === pkg));
+  const missing = EVRAUI_PACKAGES.filter((pkg) => !installed.some(({name}) => name === pkg));
 
   if (missing.length) {
     issues.push({
       level: 'warn',
-      name: 'missingHeroUIPackages',
+      name: 'missingEvraUIPackages',
       packages: [...missing]
     });
     problemRecord.push({
       level: 'warn',
-      name: 'missingHeroUIPackages',
+      name: 'missingEvraUIPackages',
       outputFn: () => {
-        Logger.log('The following HeroUI packages are not installed:');
+        Logger.log('The following EvraUI packages are not installed:');
         missing.forEach((pkg) => {
           Logger.log(`- ${pkg}`);
         });
         Logger.newLine();
-        Logger.log('Run `heroui install` to install them.');
+        Logger.log('Run `evraui install` to install them.');
       }
     });
   }
@@ -161,7 +161,7 @@ export async function doctorAction(options: DoctorCommandOptions) {
       name: 'missingDependencies',
       outputFn: () => {
         Logger.log(
-          'Required peer dependencies could not be resolved from the installed HeroUI packages:'
+          'Required peer dependencies could not be resolved from the installed EvraUI packages:'
         );
         missingPeerDeps.forEach((dependency) => {
           Logger.log(`- ${dependency}`);
@@ -221,6 +221,6 @@ export async function doctorAction(options: DoctorCommandOptions) {
     Logger.newLine();
   }
 
-  // Exit non-zero so `heroui doctor` is usable as a CI gate
+  // Exit non-zero so `evraui doctor` is usable as a CI gate
   process.exit(1);
 }

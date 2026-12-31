@@ -1,15 +1,15 @@
 {
-  "name": "heroui-cli-test",
+  "name": "evraui-cli-test",
   "version": "1.0.0",
   "private": true,
-  "description": "test for heroui-cli",
+  "description": "test for evraui-cli",
   "keywords": [
-    "heroui",
+    "evraui",
     "cli",
     "test"
   ],
   "license": "MIT",
-  "author": "HeroUI",
+  "author": "EvraUI",
   "type": "module",
   "scripts": {
     "test": "vitest",

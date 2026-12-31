@@ -14,12 +14,12 @@ import {
   runPreAction
 } from './program';
 
-const heroui = new Command();
+const evraui = new Command();
 
-heroui
-  .name('heroui')
+evraui
+  .name('evraui')
   .usage('[command]')
-  .description(getCommandDescAndLog(`\nHeroUI CLI v${pkg.version}\n`, ''))
+  .description(getCommandDescAndLog(`\nEvraUI CLI v${pkg.version}\n`, ''))
   .version(pkg.version, '-v, --version', 'Output the current version')
   .helpOption('-h, --help', 'Display help for command')
   .allowUnknownOption()
@@ -30,12 +30,12 @@ heroui
   .option('-d, --debug', 'Debug mode will not install dependencies')
   .option('--json', JSON_OPTION_DESCRIPTION, false)
   .action(async (_, command) => {
-    await runDefaultAction(heroui, command);
+    await runDefaultAction(evraui, command);
   });
 
-registerCommands(heroui);
+registerCommands(evraui);
 
-heroui.hook('preAction', async (command) => {
+evraui.hook('preAction', async (command) => {
   await runPreAction(command);
 });
 
@@ -45,6 +45,6 @@ process.on('unhandledRejection', handleUnhandledRejection);
 
 process.on('uncaughtException', handleUncaughtException);
 
-heroui.parseAsync(process.argv).catch(async (error: Error) => {
+evraui.parseAsync(process.argv).catch(async (error: Error) => {
   await handleParseError(error);
 });

@@ -122,9 +122,9 @@ describe('initAction', () => {
     ] as const;
 
     for (const [template, extractDir] of cases) {
-      allowProject(`heroui-init-${template}`, extractDir);
+      allowProject(`evraui-init-${template}`, extractDir);
       await expect(
-        initAction(`heroui-init-${template}`, {package: 'pnpm', template})
+        initAction(`evraui-init-${template}`, {package: 'pnpm', template})
       ).rejects.toMatchObject({code: 0});
       fsState.existsSync = undefined;
       fsState.renameSync = undefined;

@@ -2,7 +2,7 @@ import type {SAFE_ANY} from '@helpers/type';
 
 import {Logger} from '@helpers/logger';
 
-import {HEROUI_PREFIX, NEXTUI_PREFIX} from '../../../constants/prefix';
+import {EVRAUI_PREFIX, NEXTUI_PREFIX} from '../../../constants/prefix';
 import {fetchPackageLatestVersion} from '../../https';
 import {safeParseJson} from '../../parse';
 import {getStore, updateAffectedFiles, writeFileAndUpdateStore} from '../../store';
@@ -16,8 +16,8 @@ export function detectIndent(content: string): number {
   return match ? match[1]?.length || DEFAULT_INDENT : DEFAULT_INDENT;
 }
 
-function filterHeroUiPkgs(pkgs: string[]) {
-  return pkgs.filter((pkg) => pkg.includes(HEROUI_PREFIX) || pkg.includes(NEXTUI_PREFIX));
+function filterEvraUiPkgs(pkgs: string[]) {
+  return pkgs.filter((pkg) => pkg.includes(EVRAUI_PREFIX) || pkg.includes(NEXTUI_PREFIX));
 }
 
 export async function migrateJson(files: string[]) {
@@ -28,12 +28,12 @@ export async function migrateJson(files: string[]) {
         const dirtyFlag = content.includes(NEXTUI_PREFIX);
 
         if (dirtyFlag) {
-          const replacedContent = content.replaceAll(NEXTUI_PREFIX, HEROUI_PREFIX);
+          const replacedContent = content.replaceAll(NEXTUI_PREFIX, EVRAUI_PREFIX);
           const json = safeParseJson(replacedContent);
 
           try {
             await Promise.all([
-              ...filterHeroUiPkgs(Object.keys(json.dependencies)).map(async (key) => {
+              ...filterEvraUiPkgs(Object.keys(json.dependencies)).map(async (key) => {
                 try {
                   const version = await fetchPackageLatestVersion(key);
 
@@ -42,7 +42,7 @@ export async function migrateJson(files: string[]) {
                   json.dependencies[key] = LATEST_VERSION;
                 }
               }),
-              ...filterHeroUiPkgs(Object.keys(json.devDependencies)).map(async (key) => {
+              ...filterEvraUiPkgs(Object.keys(json.devDependencies)).map(async (key) => {
                 try {
                   const version = await fetchPackageLatestVersion(key);
 
@@ -70,13 +70,13 @@ export async function migrateJson(files: string[]) {
   }
 }
 
-export function migrateNextuiToHeroui(json: Record<string, SAFE_ANY>) {
+export function migrateNextuiToEvraui(json: Record<string, SAFE_ANY>) {
   const {dependencies, devDependencies} = json;
 
   if (dependencies) {
     Object.keys(dependencies).forEach((key) => {
       if (key.includes(NEXTUI_PREFIX)) {
-        dependencies[key.replace(NEXTUI_PREFIX, HEROUI_PREFIX)] = dependencies[key];
+        dependencies[key.replace(NEXTUI_PREFIX, EVRAUI_PREFIX)] = dependencies[key];
         delete dependencies[key];
       }
     });
@@ -85,7 +85,7 @@ export function migrateNextuiToHeroui(json: Record<string, SAFE_ANY>) {
   if (devDependencies) {
     Object.keys(devDependencies).forEach((key) => {
       if (key.includes(NEXTUI_PREFIX)) {
-        devDependencies[key.replace(NEXTUI_PREFIX, HEROUI_PREFIX)] = devDependencies[key];
+        devDependencies[key.replace(NEXTUI_PREFIX, EVRAUI_PREFIX)] = devDependencies[key];
         delete devDependencies[key];
       }
     });

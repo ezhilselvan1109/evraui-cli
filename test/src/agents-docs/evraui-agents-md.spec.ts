@@ -9,13 +9,13 @@ import {
   collectDocFiles,
   collectMigrationDocFiles,
   ensureGitignoreEntry,
-  generateHerouiMdIndex,
-  getHerouiVersions,
+  generateEvrauiMdIndex,
+  getEvrauiVersions,
   injectIntoClaudeMd
-} from '@helpers/agents-docs/heroui-agents-md';
+} from '@helpers/agents-docs/evraui-agents-md';
 import {afterEach, describe, expect, it} from 'vitest';
 
-describe('heroui-agents-md', () => {
+describe('evraui-agents-md', () => {
   describe('buildDocTree', () => {
     it('groups files by directory and sorts sections and files', () => {
       const files = [{relativePath: 'b.mdx'}, {relativePath: 'a.mdx'}, {relativePath: 'sub/c.mdx'}];
@@ -45,71 +45,71 @@ describe('heroui-agents-md', () => {
     });
   });
 
-  describe('generateHerouiMdIndex', () => {
+  describe('generateEvrauiMdIndex', () => {
     it('generates migration index with root and start hint', () => {
       const data = {
-        migrationDocsPath: './.heroui-docs/migration',
+        migrationDocsPath: './.evraui-docs/migration',
         migrationSections: buildDocTree([
           {relativePath: 'agent-index.mdx'},
           {relativePath: 'hooks.mdx'}
         ]),
         selection: 'migration' as const
       };
-      const out = generateHerouiMdIndex(data, 'migration');
+      const out = generateEvrauiMdIndex(data, 'migration');
 
-      expect(out).toContain('[HeroUI Migration Docs Index]');
-      expect(out).toContain('root: ./.heroui-docs/migration');
+      expect(out).toContain('[EvraUI Migration Docs Index]');
+      expect(out).toContain('root: ./.evraui-docs/migration');
       expect(out).toContain('Start with: agent-index.mdx');
       expect(out).toContain('.:{agent-index.mdx,hooks.mdx}');
-      expect(out).toContain('heroui agents-md --migration');
+      expect(out).toContain('evraui agents-md --migration');
     });
 
     it('generates react index with sections and run command', () => {
       const data = {
-        reactDocsPath: './.heroui-docs/react',
+        reactDocsPath: './.evraui-docs/react',
         reactSections: buildDocTree([{relativePath: 'getting-started.mdx'}]),
         selection: 'react' as const
       };
-      const out = generateHerouiMdIndex(data, 'react');
+      const out = generateEvrauiMdIndex(data, 'react');
 
-      expect(out).toContain('[HeroUI React v3 Docs Index]');
-      expect(out).toContain('root: ./.heroui-docs/react');
+      expect(out).toContain('[EvraUI React v3 Docs Index]');
+      expect(out).toContain('root: ./.evraui-docs/react');
       expect(out).toContain('getting-started.mdx');
-      expect(out).toContain('heroui agents-md --react');
+      expect(out).toContain('evraui agents-md --react');
     });
 
     it('generates native index when library is native', () => {
       const data = {
-        nativeDocsPath: './.heroui-docs/native',
+        nativeDocsPath: './.evraui-docs/native',
         nativeSections: buildDocTree([{relativePath: 'intro.mdx'}]),
         selection: 'native' as const
       };
-      const out = generateHerouiMdIndex(data, 'native');
+      const out = generateEvrauiMdIndex(data, 'native');
 
-      expect(out).toContain('[HeroUI Native Docs Index]');
-      expect(out).toContain('root: ./.heroui-docs/native');
-      expect(out).toContain('heroui agents-md --native');
+      expect(out).toContain('[EvraUI Native Docs Index]');
+      expect(out).toContain('root: ./.evraui-docs/native');
+      expect(out).toContain('evraui agents-md --native');
     });
 
     it('uses custom output file in run command when provided', () => {
       const data = {
-        migrationDocsPath: './.heroui-docs/migration',
+        migrationDocsPath: './.evraui-docs/migration',
         outputFile: 'CLAUDE.md',
         selection: 'migration' as const
       };
-      const out = generateHerouiMdIndex(data, 'migration');
+      const out = generateEvrauiMdIndex(data, 'migration');
 
-      expect(out).toContain('heroui agents-md --migration --output CLAUDE.md');
+      expect(out).toContain('evraui agents-md --migration --output CLAUDE.md');
     });
 
     it('lists react demo files under a demos prefix', () => {
       const data = {
         reactDemoFiles: [{relativePath: 'button.tsx'}],
-        reactDocsPath: './.heroui-docs/react',
+        reactDocsPath: './.evraui-docs/react',
         reactSections: buildDocTree([{relativePath: 'getting-started.mdx'}]),
         selection: 'react' as const
       };
-      const out = generateHerouiMdIndex(data, 'react');
+      const out = generateEvrauiMdIndex(data, 'react');
 
       expect(out).toContain('.:{getting-started.mdx}');
       expect(out).toContain('demos/.:{button.tsx}');
@@ -121,15 +121,15 @@ describe('heroui-agents-md', () => {
       const content = '# My project\n';
       const out = injectIntoClaudeMd(content, undefined, undefined, 'migration-index');
 
-      expect(out).toContain('<!-- HEROUI-MIGRATION-AGENTS-MD-START -->');
+      expect(out).toContain('<!-- EVRAUI-MIGRATION-AGENTS-MD-START -->');
       expect(out).toContain('migration-index');
-      expect(out).toContain('<!-- HEROUI-MIGRATION-AGENTS-MD-END -->');
+      expect(out).toContain('<!-- EVRAUI-MIGRATION-AGENTS-MD-END -->');
       expect(out).toContain('# My project');
     });
 
     it('replaces existing migration block when present', () => {
       const content =
-        'pre\n<!-- HEROUI-MIGRATION-AGENTS-MD-START -->\nold\n<!-- HEROUI-MIGRATION-AGENTS-MD-END -->\npost';
+        'pre\n<!-- EVRAUI-MIGRATION-AGENTS-MD-START -->\nold\n<!-- EVRAUI-MIGRATION-AGENTS-MD-END -->\npost';
       const out = injectIntoClaudeMd(content, undefined, undefined, 'new-migration');
 
       expect(out).toContain('pre');
@@ -142,9 +142,9 @@ describe('heroui-agents-md', () => {
       const content = '';
       const out = injectIntoClaudeMd(content, 'react-index', undefined, 'migration-index');
 
-      expect(out).toContain('<!-- HEROUI-REACT-AGENTS-MD-START -->');
+      expect(out).toContain('<!-- EVRAUI-REACT-AGENTS-MD-START -->');
       expect(out).toContain('react-index');
-      expect(out).toContain('<!-- HEROUI-MIGRATION-AGENTS-MD-START -->');
+      expect(out).toContain('<!-- EVRAUI-MIGRATION-AGENTS-MD-START -->');
       expect(out).toContain('migration-index');
     });
 
@@ -158,19 +158,19 @@ describe('heroui-agents-md', () => {
     it('injects a native block', () => {
       const out = injectIntoClaudeMd('# Project\n', undefined, 'native-index', undefined);
 
-      expect(out).toContain('<!-- HEROUI-NATIVE-AGENTS-MD-START -->');
+      expect(out).toContain('<!-- EVRAUI-NATIVE-AGENTS-MD-START -->');
       expect(out).toContain('native-index');
-      expect(out).toContain('<!-- HEROUI-NATIVE-AGENTS-MD-END -->');
+      expect(out).toContain('<!-- EVRAUI-NATIVE-AGENTS-MD-END -->');
     });
 
     it('appends a fresh block when the end marker is missing', () => {
-      const content = 'pre\n<!-- HEROUI-MIGRATION-AGENTS-MD-START -->\nold';
+      const content = 'pre\n<!-- EVRAUI-MIGRATION-AGENTS-MD-START -->\nold';
       const out = injectIntoClaudeMd(content, undefined, undefined, 'new-migration');
 
       expect(out).toContain('pre');
       expect(out).toContain('old');
       expect(out).toContain('new-migration');
-      expect(out.endsWith('<!-- HEROUI-MIGRATION-AGENTS-MD-END -->\n')).toBe(true);
+      expect(out.endsWith('<!-- EVRAUI-MIGRATION-AGENTS-MD-END -->\n')).toBe(true);
     });
   });
 
@@ -183,29 +183,29 @@ describe('heroui-agents-md', () => {
       }
     });
 
-    it('adds .heroui-docs/ to new .gitignore and returns updated', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+    it('adds .evraui-docs/ to new .gitignore and returns updated', () => {
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       const result = ensureGitignoreEntry(tmpDir);
 
       expect(result.updated).toBe(true);
       expect(result.alreadyPresent).toBe(false);
       expect(result.path).toBe(path.join(tmpDir, '.gitignore'));
-      expect(fs.readFileSync(path.join(tmpDir, '.gitignore'), 'utf-8')).toContain('.heroui-docs/');
+      expect(fs.readFileSync(path.join(tmpDir, '.gitignore'), 'utf-8')).toContain('.evraui-docs/');
     });
 
     it('does not duplicate when entry already present', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
-      fs.writeFileSync(path.join(tmpDir, '.gitignore'), '.heroui-docs/\n', 'utf-8');
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
+      fs.writeFileSync(path.join(tmpDir, '.gitignore'), '.evraui-docs/\n', 'utf-8');
       const result = ensureGitignoreEntry(tmpDir);
 
       expect(result.updated).toBe(false);
       expect(result.alreadyPresent).toBe(true);
-      expect(fs.readFileSync(path.join(tmpDir, '.gitignore'), 'utf-8')).toBe('.heroui-docs/\n');
+      expect(fs.readFileSync(path.join(tmpDir, '.gitignore'), 'utf-8')).toBe('.evraui-docs/\n');
     });
 
-    it('recognizes .heroui-docs with trailing path as present', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
-      fs.writeFileSync(path.join(tmpDir, '.gitignore'), '.heroui-docs\n', 'utf-8');
+    it('recognizes .evraui-docs with trailing path as present', () => {
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
+      fs.writeFileSync(path.join(tmpDir, '.gitignore'), '.evraui-docs\n', 'utf-8');
       const result = ensureGitignoreEntry(tmpDir);
 
       expect(result.alreadyPresent).toBe(true);
@@ -213,18 +213,18 @@ describe('heroui-agents-md', () => {
     });
 
     it('appends the entry and a header when the file has no trailing newline', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(path.join(tmpDir, '.gitignore'), 'node_modules', 'utf-8');
       const result = ensureGitignoreEntry(tmpDir);
 
       expect(result.updated).toBe(true);
       expect(fs.readFileSync(path.join(tmpDir, '.gitignore'), 'utf-8')).toBe(
-        'node_modules\n# heroui-agents-md\n.heroui-docs/\n'
+        'node_modules\n# evraui-agents-md\n.evraui-docs/\n'
       );
     });
   });
 
-  describe('getHerouiVersions', () => {
+  describe('getEvrauiVersions', () => {
     let tmpDir: string;
 
     afterEach(() => {
@@ -234,57 +234,57 @@ describe('heroui-agents-md', () => {
     });
 
     it('returns react version from dependencies', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(
         path.join(tmpDir, 'package.json'),
-        JSON.stringify({dependencies: {'@heroui/react': '^2.0.0'}}),
+        JSON.stringify({dependencies: {'@evraui/react': '^2.0.0'}}),
         'utf-8'
       );
-      const result = getHerouiVersions(tmpDir);
+      const result = getEvrauiVersions(tmpDir);
 
       expect(result.react).toBe('2.0.0');
       expect(result.error).toBeUndefined();
     });
 
     it('returns react version from devDependencies', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(
         path.join(tmpDir, 'package.json'),
-        JSON.stringify({devDependencies: {'@heroui/react': '3.0.0'}}),
+        JSON.stringify({devDependencies: {'@evraui/react': '3.0.0'}}),
         'utf-8'
       );
-      const result = getHerouiVersions(tmpDir);
+      const result = getEvrauiVersions(tmpDir);
 
       expect(result.react).toBe('3.0.0');
     });
 
     it('returns error when no package.json', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
-      const result = getHerouiVersions(tmpDir);
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
+      const result = getEvrauiVersions(tmpDir);
 
       expect(result.error).toContain('No package.json');
     });
 
     it('strips a leading range from the react version', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(
         path.join(tmpDir, 'package.json'),
-        JSON.stringify({dependencies: {'@heroui/react': '>=2.4.0', 'heroui-native': '^1.2.0'}}),
+        JSON.stringify({dependencies: {'@evraui/react': '>=2.4.0', 'evraui-native': '^1.2.0'}}),
         'utf-8'
       );
 
-      expect(getHerouiVersions(tmpDir)).toMatchObject({native: '1.2.0', react: '2.4.0'});
+      expect(getEvrauiVersions(tmpDir)).toMatchObject({native: '1.2.0', react: '2.4.0'});
     });
 
     it('returns a parse error for invalid package.json', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(path.join(tmpDir, 'package.json'), '{', 'utf-8');
 
-      expect(getHerouiVersions(tmpDir).error).toContain('Failed to parse package.json');
+      expect(getEvrauiVersions(tmpDir).error).toContain('Failed to parse package.json');
     });
 
     it('picks the highest version in a pnpm workspace', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(path.join(tmpDir, 'package.json'), JSON.stringify({name: 'root'}), 'utf-8');
       fs.writeFileSync(
         path.join(tmpDir, 'pnpm-workspace.yaml'),
@@ -295,20 +295,20 @@ describe('heroui-agents-md', () => {
       fs.mkdirSync(path.join(tmpDir, 'packages', 'b'), {recursive: true});
       fs.writeFileSync(
         path.join(tmpDir, 'packages', 'a', 'package.json'),
-        JSON.stringify({dependencies: {'@heroui/react': '2.0.0'}}),
+        JSON.stringify({dependencies: {'@evraui/react': '2.0.0'}}),
         'utf-8'
       );
       fs.writeFileSync(
         path.join(tmpDir, 'packages', 'b', 'package.json'),
-        JSON.stringify({dependencies: {'@heroui/react': '3.1.0', 'heroui-native': '1.0.0'}}),
+        JSON.stringify({dependencies: {'@evraui/react': '3.1.0', 'evraui-native': '1.0.0'}}),
         'utf-8'
       );
 
-      expect(getHerouiVersions(tmpDir)).toMatchObject({native: '1.0.0', react: '3.1.0'});
+      expect(getEvrauiVersions(tmpDir)).toMatchObject({native: '1.0.0', react: '3.1.0'});
     });
 
-    it('names the workspace type when no HeroUI package is installed', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+    it('names the workspace type when no EvraUI package is installed', () => {
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(
         path.join(tmpDir, 'package.json'),
         JSON.stringify({workspaces: ['packages/*']}),
@@ -322,11 +322,11 @@ describe('heroui-agents-md', () => {
         'utf-8'
       );
 
-      expect(getHerouiVersions(tmpDir).error).toContain('yarn workspace');
+      expect(getEvrauiVersions(tmpDir).error).toContain('yarn workspace');
     });
 
     it('reads an npm workspace when yarn.lock is absent', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(
         path.join(tmpDir, 'package.json'),
         JSON.stringify({workspaces: {packages: ['packages/*']}}),
@@ -335,15 +335,15 @@ describe('heroui-agents-md', () => {
       fs.mkdirSync(path.join(tmpDir, 'packages', 'web'), {recursive: true});
       fs.writeFileSync(
         path.join(tmpDir, 'packages', 'web', 'package.json'),
-        JSON.stringify({devDependencies: {'@heroui/react': '~3.0.1'}}),
+        JSON.stringify({devDependencies: {'@evraui/react': '~3.0.1'}}),
         'utf-8'
       );
 
-      expect(getHerouiVersions(tmpDir).react).toBe('3.0.1');
+      expect(getEvrauiVersions(tmpDir).react).toBe('3.0.1');
     });
 
     it('reads lerna and nx workspaces', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(path.join(tmpDir, 'package.json'), JSON.stringify({name: 'root'}), 'utf-8');
       fs.writeFileSync(
         path.join(tmpDir, 'lerna.json'),
@@ -353,13 +353,13 @@ describe('heroui-agents-md', () => {
       fs.mkdirSync(path.join(tmpDir, 'packages', 'web'), {recursive: true});
       fs.writeFileSync(
         path.join(tmpDir, 'packages', 'web', 'package.json'),
-        JSON.stringify({dependencies: {'heroui-native': '2.0.0'}}),
+        JSON.stringify({dependencies: {'evraui-native': '2.0.0'}}),
         'utf-8'
       );
 
-      expect(getHerouiVersions(tmpDir).native).toBe('2.0.0');
+      expect(getEvrauiVersions(tmpDir).native).toBe('2.0.0');
 
-      const nxDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      const nxDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
 
       fs.writeFileSync(
         path.join(nxDir, 'package.json'),
@@ -370,22 +370,22 @@ describe('heroui-agents-md', () => {
       fs.mkdirSync(path.join(nxDir, 'apps', 'web'), {recursive: true});
       fs.writeFileSync(
         path.join(nxDir, 'apps', 'web', 'package.json'),
-        JSON.stringify({dependencies: {'@heroui/react': '3.4.0'}}),
+        JSON.stringify({dependencies: {'@evraui/react': '3.4.0'}}),
         'utf-8'
       );
 
-      expect(getHerouiVersions(nxDir).react).toBe('3.4.0');
+      expect(getEvrauiVersions(nxDir).react).toBe('3.4.0');
       fs.rmSync(nxDir, {recursive: true});
     });
 
-    it('returns error when no HeroUI packages in simple project', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+    it('returns error when no EvraUI packages in simple project', () => {
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(
         path.join(tmpDir, 'package.json'),
         JSON.stringify({dependencies: {react: '18.0.0'}}),
         'utf-8'
       );
-      const result = getHerouiVersions(tmpDir);
+      const result = getEvrauiVersions(tmpDir);
 
       expect(result.error).toContain('not installed');
     });
@@ -401,7 +401,7 @@ describe('heroui-agents-md', () => {
     });
 
     it('returns mdx and md files and excludes index files', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(path.join(tmpDir, 'page.mdx'), '', 'utf-8');
       fs.writeFileSync(path.join(tmpDir, 'notes.txt'), '', 'utf-8');
       fs.writeFileSync(path.join(tmpDir, 'index.mdx'), '', 'utf-8');
@@ -423,7 +423,7 @@ describe('heroui-agents-md', () => {
     });
 
     it('throws when the directory does not exist', () => {
-      expect(() => collectDocFiles(path.join(os.tmpdir(), 'heroui-missing-docs'))).toThrow();
+      expect(() => collectDocFiles(path.join(os.tmpdir(), 'evraui-missing-docs'))).toThrow();
     });
   });
 
@@ -437,7 +437,7 @@ describe('heroui-agents-md', () => {
     });
 
     it('returns all mdx and md files including index', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(path.join(tmpDir, 'index.mdx'), '', 'utf-8');
       fs.writeFileSync(path.join(tmpDir, 'hooks.mdx'), '', 'utf-8');
 
@@ -460,7 +460,7 @@ describe('heroui-agents-md', () => {
     });
 
     it('returns tsx files excluding path ending with /index.tsx', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(path.join(tmpDir, 'button.tsx'), '', 'utf-8');
       fs.mkdirSync(path.join(tmpDir, 'sub'), {recursive: true});
       fs.writeFileSync(path.join(tmpDir, 'sub', 'index.tsx'), '', 'utf-8');
@@ -474,14 +474,14 @@ describe('heroui-agents-md', () => {
     });
 
     it('keeps a root index.tsx because only nested index files are excluded', () => {
-      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-test-'));
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-test-'));
       fs.writeFileSync(path.join(tmpDir, 'index.tsx'), '', 'utf-8');
 
       expect(collectDemoFiles(tmpDir).map((file) => file.relativePath)).toEqual(['index.tsx']);
     });
 
     it('returns empty array when dir does not exist', () => {
-      tmpDir = path.join(os.tmpdir(), 'heroui-agents-md-nonexistent-' + Date.now());
+      tmpDir = path.join(os.tmpdir(), 'evraui-agents-md-nonexistent-' + Date.now());
       expect(collectDemoFiles(tmpDir)).toEqual([]);
     });
   });

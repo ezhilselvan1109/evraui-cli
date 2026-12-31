@@ -51,7 +51,7 @@ describe('uninstallAction', () => {
   });
 
   function writePackage(pkg: unknown) {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-uninstall-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-uninstall-'));
     const packagePath = path.join(workspace, 'package.json');
 
     writeFileSync(packagePath, JSON.stringify(pkg), 'utf-8');
@@ -76,11 +76,11 @@ describe('uninstallAction', () => {
     await expect(
       uninstallAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0'}
+          dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0'}
         })
       })
     ).rejects.toBeInstanceOf(ExitError);
-    expect(exec).toHaveBeenCalledWith('npm uninstall @heroui/react @heroui/styles');
+    expect(exec).toHaveBeenCalledWith('npm uninstall @evraui/react @evraui/styles');
   });
 
   it('prints uninstalled packages as JSON', async () => {
@@ -91,14 +91,14 @@ describe('uninstallAction', () => {
     await expect(
       uninstallAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0'}
+          dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0'}
         })
       })
     ).rejects.toMatchObject({code: 0});
     expect(JSON.parse(read())).toEqual({
       command: 'uninstall',
       ok: true,
-      packages: ['@heroui/react', '@heroui/styles'],
+      packages: ['@evraui/react', '@evraui/styles'],
       uninstalled: true
     });
     expect(getSelect).not.toHaveBeenCalled();
@@ -110,7 +110,7 @@ describe('uninstallAction', () => {
 
     await expect(
       uninstallAction({
-        packagePath: writePackage({dependencies: {'@heroui/react': '3.0.0'}})
+        packagePath: writePackage({dependencies: {'@evraui/react': '3.0.0'}})
       })
     ).rejects.toMatchObject({code: 0});
     expect(exec).not.toHaveBeenCalled();

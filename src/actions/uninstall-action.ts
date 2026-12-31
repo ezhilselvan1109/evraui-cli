@@ -9,18 +9,18 @@ import {outputComponents} from '@helpers/output-info';
 import {getPackageInfo, transformPackageDetail} from '@helpers/package';
 import {removeDependencies} from '@helpers/remove';
 import {resolver} from 'src/constants/path';
-import {HEROUI_PACKAGES} from 'src/constants/required';
+import {EVRAUI_PACKAGES} from 'src/constants/required';
 import {getSelect} from 'src/prompts';
 
 export async function uninstallAction(options: CommandOptions) {
   const {packagePath = resolver('package.json')} = options;
   const {allDependencies, allDependenciesKeys} = getPackageInfo(packagePath);
 
-  const installed = HEROUI_PACKAGES.filter((pkg) => allDependenciesKeys.has(pkg));
+  const installed = EVRAUI_PACKAGES.filter((pkg) => allDependenciesKeys.has(pkg));
 
   if (!installed.length) {
     exitWithJson({command: 'uninstall', ok: true, packages: [], uninstalled: false}, 0);
-    Logger.success('✅ No HeroUI packages to uninstall');
+    Logger.success('✅ No EvraUI packages to uninstall');
     process.exit(0);
   }
 

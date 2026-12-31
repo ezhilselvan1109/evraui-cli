@@ -58,7 +58,7 @@ export async function runDefaultAction(
 
     let helpInfoArr = helpInfo.split('\n');
 
-    helpInfoArr = helpInfoArr.filter((info) => info && !info.includes('HeroUI CLI v'));
+    helpInfoArr = helpInfoArr.filter((info) => info && !info.includes('EvraUI CLI v'));
     helpInfoArr = helpInfoArr.map((info) => {
       const commandName = info.match(/(\w+)\s\[/)?.[1];
 
@@ -113,12 +113,12 @@ export async function runPreAction(command: {args?: string[]; rawArgs?: string[]
         `Available upgrade: v${currentVersion} -> ${chalk.greenBright(
           `v${cliLatestVersion}`
         )}\nRun \`${chalk.cyan(
-          'npm install -g heroui-cli@latest'
+          'npm install -g evraui-cli@latest'
         )}\` to upgrade\nChangelog: ${chalk.underline(
-          'https://github.com/heroui-inc/heroui-cli/releases'
+          'https://github.com/ezhilselvan1109/evraui-cli/releases'
         )}`
       )}`,
-      title: gradientString('HeroUI CLI')
+      title: gradientString('EvraUI CLI')
     });
     Logger.newLine();
   }

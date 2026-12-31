@@ -44,8 +44,8 @@ export function outputComponents({
     return;
   }
 
-  const orderHeroUIComponentKeys = ['package', 'version', 'status', 'docs'] as const;
-  const colorHeroUIComponentKeys = ['package', 'version', 'status'];
+  const orderEvraUIComponentKeys = ['package', 'version', 'status', 'docs'] as const;
+  const colorEvraUIComponentKeys = ['package', 'version', 'status'];
 
   const componentKeyLengthMap: Record<keyof PackageComponent | 'originVersion', number> = {
     description: 0,
@@ -96,7 +96,7 @@ export function outputComponents({
   let transformComponentsOutput = components.reduce((acc, component) => {
     let outputData = padStart;
 
-    for (const key of orderHeroUIComponentKeys) {
+    for (const key of orderEvraUIComponentKeys) {
       let value = fillAnsiLength(component[key], componentKeyLengthMap[key]);
 
       /** ======================== Replace version to new version ======================== */
@@ -125,7 +125,7 @@ export function outputComponents({
       }
 
       /** ======================== Change the color according to different status ======================== */
-      if (component.status === 'stable' && colorHeroUIComponentKeys.includes(key)) {
+      if (component.status === 'stable' && colorEvraUIComponentKeys.includes(key)) {
         value = chalk.greenBright(value);
       } else if (component.status === 'new') {
         value = chalk.magentaBright(value);
@@ -146,7 +146,7 @@ export function outputComponents({
   let boxHeaderSec = padStart;
   let boxHeaderTrd = rounded.vertical + padStart.replace(/.*/g, rounded.horizontal).slice(1);
 
-  for (const key of orderHeroUIComponentKeys) {
+  for (const key of orderEvraUIComponentKeys) {
     boxHeader += `${rounded.horizontal.padEnd(componentKeyLengthMap[key] + 7, rounded.horizontal)}`;
     boxHeaderSec += chalk.redBright(PasCalCase(key).padEnd(componentKeyLengthMap[key])) + padEnd;
     boxHeaderTrd += `${rounded.horizontal.padEnd(
@@ -161,7 +161,7 @@ export function outputComponents({
   /** ======================== Generate box footer ======================== */
   let boxFooter = rounded.bottomLeft + padStart.replace(/.*/g, rounded.horizontal).slice(1);
 
-  for (const key of orderHeroUIComponentKeys) {
+  for (const key of orderEvraUIComponentKeys) {
     boxFooter += `${rounded.horizontal.padEnd(componentKeyLengthMap[key] + 7, rounded.horizontal)}`;
   }
 
@@ -219,7 +219,7 @@ export async function collectEnvironment(): Promise<Record<string, Record<string
       Browsers: ['Chrome', 'Firefox', 'Safari', 'Edge'],
       System: ['OS', 'CPU'],
       npmPackages:
-        '{@heroui/*,react-aria,react-aria-components,@react-aria/*,@internationalized/date,tailwindcss}'
+        '{@evraui/*,react-aria,react-aria-components,@react-aria/*,@internationalized/date,tailwindcss}'
     },
     {json: true, showNotFound: false}
   );

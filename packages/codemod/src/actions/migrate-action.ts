@@ -50,7 +50,7 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
   const nextuiFiles = filterNextuiFiles(files);
   let step = 1;
 
-  p.intro(chalk.inverse('Starting to migrate NextUI to HeroUI'));
+  p.intro(chalk.inverse('Starting to migrate NextUI to EvraUI'));
 
   /** ======================== 1. Migrate package.json ======================== */
   const runMigratePackageJson = getCanRunCodemod(codemod, 'package-json-package-name');
@@ -67,13 +67,13 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
     step++;
   }
 
-  /** ======================== 2. Migrate import nextui to heroui ======================== */
-  const runMigrateImportNextui = getCanRunCodemod(codemod, 'import-heroui');
+  /** ======================== 2. Migrate import nextui to evraui ======================== */
+  const runMigrateImportNextui = getCanRunCodemod(codemod, 'import-evraui');
 
   if (runMigrateImportNextui) {
-    p.log.step(`${step}. Migrating import "nextui" to "heroui"`);
+    p.log.step(`${step}. Migrating import "nextui" to "evraui"`);
     const selectMigrateNextui = await confirmClack({
-      message: 'Do you want to migrate import nextui to heroui?'
+      message: 'Do you want to migrate import nextui to evraui?'
     });
 
     if (selectMigrateNextui) {
@@ -85,13 +85,13 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
     step++;
   }
 
-  /** ======================== 3. Migrate NextUIProvider to HeroUIProvider ======================== */
-  const runMigrateNextuiProvider = getCanRunCodemod(codemod, 'heroui-provider');
+  /** ======================== 3. Migrate NextUIProvider to EvraUIProvider ======================== */
+  const runMigrateNextuiProvider = getCanRunCodemod(codemod, 'evraui-provider');
 
   if (runMigrateNextuiProvider) {
-    p.log.step(`${step}. Migrating "NextUIProvider" to "HeroUIProvider"`);
+    p.log.step(`${step}. Migrating "NextUIProvider" to "EvraUIProvider"`);
     const selectMigrateNextuiProvider = await confirmClack({
-      message: 'Do you want to migrate NextUIProvider to HeroUIProvider?'
+      message: 'Do you want to migrate NextUIProvider to EvraUIProvider?'
     });
 
     if (selectMigrateNextuiProvider) {
@@ -101,7 +101,7 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
   }
 
   /** ======================== 4. Migrate tailwindcss ======================== */
-  const runMigrateTailwindcss = getCanRunCodemod(codemod, 'tailwindcss-heroui');
+  const runMigrateTailwindcss = getCanRunCodemod(codemod, 'tailwindcss-evraui');
 
   if (runMigrateTailwindcss) {
     p.log.step(`${step}. Migrating "tailwindcss"`);
@@ -163,7 +163,7 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
     p.log.step(`${step}. Remaining files with "@nextui-org" (${remainingFiles.length})`);
     p.log.info(remainingFiles.join('\n'));
     const selectMigrateLeftFiles = await confirmClack({
-      message: 'Do you want to replace all remaining instances of "@nextui-org" with "@heroui"?'
+      message: 'Do you want to replace all remaining instances of "@nextui-org" with "@evraui"?'
     });
 
     if (selectMigrateLeftFiles) {

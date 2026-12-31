@@ -1,5 +1,5 @@
 /**
- * heroui-agents-md: Generate HeroUI documentation index for AI coding agents.
+ * evraui-agents-md: Generate EvraUI documentation index for AI coding agents.
  *
  * Downloads docs from GitHub via git sparse-checkout, builds a compact
  * index of all doc files, and injects it into CLAUDE.md or AGENTS.md.
@@ -21,8 +21,8 @@ import {
   collectDocFiles,
   collectMigrationDocFiles
 } from './doc-tree';
-import {ensureGitignoreEntry, generateHerouiMdIndex, injectIntoClaudeMd} from './index-and-inject';
-import {getHerouiVersions} from './workspace-versions';
+import {ensureGitignoreEntry, generateEvrauiMdIndex, injectIntoClaudeMd} from './index-and-inject';
+import {getEvrauiVersions} from './workspace-versions';
 
 export type DocSelection = 'react' | 'native' | 'migration';
 
@@ -32,16 +32,16 @@ export {
   collectDocFiles,
   collectMigrationDocFiles,
   ensureGitignoreEntry,
-  generateHerouiMdIndex,
-  getHerouiVersions,
+  generateEvrauiMdIndex,
+  getEvrauiVersions,
   injectIntoClaudeMd
 };
 
-export type {GitignoreStatus, HerouiMdIndexData} from './index-and-inject';
-export type {HerouiVersionsResult} from './workspace-versions';
+export type {GitignoreStatus, EvrauiMdIndexData} from './index-and-inject';
+export type {EvrauiVersionsResult} from './workspace-versions';
 
 /** Default branch for all docs (React, Native, and migration). */
-const DEFAULT_DOCS_BRANCH = 'v3';
+const DEFAULT_DOCS_BRANCH = 'main';
 
 interface PullOptions {
   cwd: string;
@@ -61,7 +61,7 @@ export async function pullDocs(options: PullOptions): Promise<PullResult> {
 
   const gitRef = DEFAULT_DOCS_BRANCH;
 
-  const docsPath = docsDir ?? path.join(cwd, '.heroui-docs');
+  const docsPath = docsDir ?? path.join(cwd, '.evraui-docs');
 
   try {
     // Ensure the docs directory exists (but don't remove it - preserve other libraries)

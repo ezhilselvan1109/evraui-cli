@@ -9,7 +9,7 @@ function option(overrides: Partial<UpgradeOption> = {}): UpgradeOption {
   return {
     isLatest: false,
     latestVersion: '2.0.0',
-    package: '@heroui/react',
+    package: '@evraui/react',
     version: '^1.0.0',
     versionMode: '^',
     ...overrides
@@ -24,7 +24,7 @@ describe('getUpgradeVersion', () => {
   it('renders a pending upgrade', () => {
     const output = strip(getUpgradeVersion([option()]));
 
-    expect(output).toContain('@heroui/react');
+    expect(output).toContain('@evraui/react');
     expect(output).toContain('1.0.0');
     expect(output).toContain('2.0.0');
   });

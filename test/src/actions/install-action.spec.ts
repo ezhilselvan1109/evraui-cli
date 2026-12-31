@@ -59,7 +59,7 @@ describe('installAction', () => {
   });
 
   function writePackage(pkg: unknown) {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-install-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-install-'));
     const packagePath = path.join(workspace, 'package.json');
 
     writeFileSync(packagePath, JSON.stringify(pkg), 'utf-8');
@@ -67,10 +67,10 @@ describe('installAction', () => {
     return packagePath;
   }
 
-  it('exits when both HeroUI packages are already installed', async () => {
+  it('exits when both EvraUI packages are already installed', async () => {
     installExitMock();
     const packagePath = writePackage({
-      dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0'}
+      dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0'}
     });
 
     await expect(installAction({packagePath})).rejects.toMatchObject({code: 0});
@@ -84,7 +84,7 @@ describe('installAction', () => {
         return JSON.stringify({react: '>=19.0.0'});
       }
       if (cmd.includes('homepage')) {
-        return 'https://heroui.com';
+        return 'https://evraui.com';
       }
       if (cmd.includes('description')) {
         return 'components';
@@ -98,7 +98,7 @@ describe('installAction', () => {
     const packagePath = writePackage({dependencies: {}});
 
     await expect(installAction({packagePath})).rejects.toBeInstanceOf(ExitError);
-    expect(exec).toHaveBeenCalledWith('pnpm add @heroui/react @heroui/styles react@19.0.0');
+    expect(exec).toHaveBeenCalledWith('pnpm add @evraui/react @evraui/styles react@19.0.0');
   });
 
   it('updates an installed peer that is below the declared range', async () => {
@@ -117,7 +117,7 @@ describe('installAction', () => {
     await expect(
       installAction({packagePath: writePackage({dependencies: {react: '18.0.0'}})})
     ).rejects.toBeInstanceOf(ExitError);
-    expect(exec).toHaveBeenCalledWith('pnpm add @heroui/react @heroui/styles react@19.0.0');
+    expect(exec).toHaveBeenCalledWith('pnpm add @evraui/react @evraui/styles react@19.0.0');
   });
 
   it('leaves an installed peer that already satisfies the range', async () => {
@@ -133,7 +133,7 @@ describe('installAction', () => {
     await expect(
       installAction({packagePath: writePackage({dependencies: {react: '19.0.0'}})})
     ).rejects.toBeInstanceOf(ExitError);
-    expect(exec).toHaveBeenCalledWith('pnpm add @heroui/react @heroui/styles');
+    expect(exec).toHaveBeenCalledWith('pnpm add @evraui/react @evraui/styles');
   });
 
   it('prints installed packages and peers as JSON', async () => {
@@ -146,7 +146,7 @@ describe('installAction', () => {
         return JSON.stringify({react: '>=19.0.0'});
       }
       if (cmd.includes('homepage')) {
-        return 'https://heroui.com';
+        return 'https://evraui.com';
       }
       if (cmd.includes('description')) {
         return 'components';
@@ -167,7 +167,7 @@ describe('installAction', () => {
       command: 'install',
       installed: true,
       ok: true,
-      packages: ['@heroui/react', '@heroui/styles'],
+      packages: ['@evraui/react', '@evraui/styles'],
       peerDependencies: ['react@19.0.0']
     });
     expect(getSelect).not.toHaveBeenCalled();

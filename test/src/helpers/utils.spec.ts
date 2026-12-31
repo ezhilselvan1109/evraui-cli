@@ -42,7 +42,7 @@ describe('utils', () => {
   });
 
   it('splits a dependency spec into version and mode', () => {
-    expect(getVersionAndMode({'@heroui/react': '^2.0.0'}, '@heroui/react')).toEqual({
+    expect(getVersionAndMode({'@evraui/react': '^2.0.0'}, '@evraui/react')).toEqual({
       currentVersion: '2.0.0',
       versionMode: '^'
     });

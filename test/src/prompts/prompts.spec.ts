@@ -26,10 +26,10 @@ describe('prompts', () => {
         value: true
       });
 
-    await expect(getText('name', 'heroui-app')).resolves.toBe('app');
+    await expect(getText('name', 'evraui-app')).resolves.toBe('app');
     await expect(getSelect('manager', [{title: 'pnpm', value: 'pnpm'}])).resolves.toBe('pnpm');
     await expect(getConfirm('continue?')).resolves.toBe(true);
-    expect(prompts.mock.calls[0]?.[0]).toMatchObject({initial: 'heroui-app', type: 'text'});
+    expect(prompts.mock.calls[0]?.[0]).toMatchObject({initial: 'evraui-app', type: 'text'});
   });
 
   it('treats a non-true confirm result as false', async () => {

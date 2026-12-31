@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 import {cloneDocsFolder} from '@helpers/agents-docs/clone-docs';
-import {pullDocs} from '@helpers/agents-docs/heroui-agents-md';
+import {pullDocs} from '@helpers/agents-docs/evraui-agents-md';
 import {afterEach, describe, expect, it, vi} from 'vitest';
 
 vi.mock('@helpers/agents-docs/clone-docs', () => ({
@@ -20,24 +20,24 @@ describe('pullDocs', () => {
     }
   });
 
-  it('clones the v3 docs branch into .heroui-docs', async () => {
-    cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-pull-'));
+  it('clones the v3 docs branch into .evraui-docs', async () => {
+    cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-pull-'));
     vi.mocked(cloneDocsFolder).mockResolvedValue();
 
     const result = await pullDocs({cwd, selection: 'react', useSsh: true});
 
     expect(result.success).toBe(true);
-    expect(result.docsPath).toBe(path.join(cwd, '.heroui-docs'));
+    expect(result.docsPath).toBe(path.join(cwd, '.evraui-docs'));
     expect(cloneDocsFolder).toHaveBeenCalledWith(
       'v3',
-      path.join(cwd, '.heroui-docs'),
+      path.join(cwd, '.evraui-docs'),
       'react',
       true
     );
   });
 
   it('honors a custom docs directory and defaults ssh to false', async () => {
-    cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-pull-'));
+    cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-pull-'));
     const docsDir = path.join(cwd, 'custom-docs');
 
     vi.mocked(cloneDocsFolder).mockResolvedValue();
@@ -49,7 +49,7 @@ describe('pullDocs', () => {
   });
 
   it('returns a failure when the clone throws', async () => {
-    cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-pull-'));
+    cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-pull-'));
     vi.mocked(cloneDocsFolder).mockRejectedValueOnce(new Error('boom'));
 
     await expect(pullDocs({cwd, selection: 'migration'})).resolves.toEqual({
@@ -59,7 +59,7 @@ describe('pullDocs', () => {
   });
 
   it('stringifies a non-error failure', async () => {
-    cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-pull-'));
+    cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-pull-'));
     vi.mocked(cloneDocsFolder).mockRejectedValueOnce('offline');
 
     await expect(pullDocs({cwd, selection: 'react'})).resolves.toEqual({

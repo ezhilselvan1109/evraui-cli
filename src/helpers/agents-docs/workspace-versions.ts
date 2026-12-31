@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import {compareVersions} from 'src/scripts/helpers';
 
-export interface HerouiVersionsResult {
+export interface EvrauiVersionsResult {
   react?: string;
   native?: string;
   error?: string;
@@ -174,7 +174,7 @@ function parseNxWorkspace(cwd: string, packageJsonPath: string): string[] {
   return existingPatterns;
 }
 
-function findHerouiInWorkspace(cwd: string, patterns: string[]): {react?: string; native?: string} {
+function findEvrauiInWorkspace(cwd: string, patterns: string[]): {react?: string; native?: string} {
   const packagePaths = expandWorkspacePatterns(cwd, patterns);
   const reactVersions: string[] = [];
   const nativeVersions: string[] = [];
@@ -188,9 +188,9 @@ function findHerouiInWorkspace(cwd: string, patterns: string[]): {react?: string
       const content = fs.readFileSync(packageJsonPath, 'utf-8');
       const pkg = JSON.parse(content);
       const reactVersion =
-        pkg.dependencies?.['@heroui/react'] || pkg.devDependencies?.['@heroui/react'];
+        pkg.dependencies?.['@evraui/react'] || pkg.devDependencies?.['@evraui/react'];
       const nativeVersion =
-        pkg.dependencies?.['heroui-native'] || pkg.devDependencies?.['heroui-native'];
+        pkg.dependencies?.['evraui-native'] || pkg.devDependencies?.['evraui-native'];
 
       if (reactVersion) {
         reactVersions.push(reactVersion.replace(/^[<=>^~]+/, ''));
@@ -321,7 +321,7 @@ function findHighestVersion(versions: string[]): string | null {
   });
 }
 
-export function getHerouiVersions(cwd: string): HerouiVersionsResult {
+export function getEvrauiVersions(cwd: string): EvrauiVersionsResult {
   const packageJsonPath = path.join(cwd, 'package.json');
 
   if (!fs.existsSync(packageJsonPath)) {
@@ -335,10 +335,10 @@ export function getHerouiVersions(cwd: string): HerouiVersionsResult {
     const dependencies = packageJson.dependencies || {};
     const devDependencies = packageJson.devDependencies || {};
 
-    const reactVersion = dependencies['@heroui/react'] || devDependencies['@heroui/react'];
-    const nativeVersion = dependencies['heroui-native'] || devDependencies['heroui-native'];
+    const reactVersion = dependencies['@evraui/react'] || devDependencies['@evraui/react'];
+    const nativeVersion = dependencies['evraui-native'] || devDependencies['evraui-native'];
 
-    const result: HerouiVersionsResult = {};
+    const result: EvrauiVersionsResult = {};
 
     if (reactVersion) {
       result.react = reactVersion.replace(/^[<=>^~]+/, '');
@@ -353,7 +353,7 @@ export function getHerouiVersions(cwd: string): HerouiVersionsResult {
       const workspace = detectWorkspace(cwd);
 
       if (workspace.isMonorepo && workspace.packages.length > 0) {
-        const versions = findHerouiInWorkspace(cwd, workspace.packages);
+        const versions = findEvrauiInWorkspace(cwd, workspace.packages);
 
         if (versions.react) {
           result.react = versions.react;
@@ -364,13 +364,13 @@ export function getHerouiVersions(cwd: string): HerouiVersionsResult {
 
         if (!versions.react && !versions.native) {
           return {
-            error: `No HeroUI packages found in ${workspace.type} workspace packages.`
+            error: `No EvraUI packages found in ${workspace.type} workspace packages.`
           };
         }
       } else {
         return {
           error:
-            'HeroUI packages (@heroui/react or heroui-native) are not installed in this project.'
+            'EvraUI packages (@evraui/react or evraui-native) are not installed in this project.'
         };
       }
     }

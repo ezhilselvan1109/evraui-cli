@@ -59,7 +59,7 @@ describe('upgradeAction', () => {
   });
 
   function writePackage(pkg: unknown) {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-upgrade-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-upgrade-'));
     const packagePath = path.join(workspace, 'package.json');
 
     writeFileSync(packagePath, JSON.stringify(pkg), 'utf-8');
@@ -67,7 +67,7 @@ describe('upgradeAction', () => {
     return packagePath;
   }
 
-  it('fails when no HeroUI packages are installed', async () => {
+  it('fails when no EvraUI packages are installed', async () => {
     installExitMock();
     const error = vi.spyOn(Logger, 'prefix').mockImplementation(() => {});
 
@@ -78,7 +78,7 @@ describe('upgradeAction', () => {
     expect(exec).not.toHaveBeenCalled();
   });
 
-  it('prints a JSON error when no HeroUI packages are installed', async () => {
+  it('prints a JSON error when no EvraUI packages are installed', async () => {
     installExitMock();
     store.json = true;
     const read = captureStdout();
@@ -95,7 +95,7 @@ describe('upgradeAction', () => {
     await expect(
       upgradeAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '3.0.0', '@heroui/styles': '3.0.0'}
+          dependencies: {'@evraui/react': '3.0.0', '@evraui/styles': '3.0.0'}
         })
       })
     ).rejects.toMatchObject({code: 0});
@@ -121,12 +121,12 @@ describe('upgradeAction', () => {
     await expect(
       upgradeAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '^3.0.0', '@heroui/styles': '^3.0.0', react: '18.0.0'}
+          dependencies: {'@evraui/react': '^3.0.0', '@evraui/styles': '^3.0.0', react: '18.0.0'}
         })
       })
     ).rejects.toBeInstanceOf(ExitError);
     expect(exec).toHaveBeenCalledWith(
-      'pnpm add @heroui/react@4.0.0 @heroui/styles@4.0.0 react@19.2.0'
+      'pnpm add @evraui/react@4.0.0 @evraui/styles@4.0.0 react@19.2.0'
     );
   });
 
@@ -152,7 +152,7 @@ describe('upgradeAction', () => {
     await expect(
       upgradeAction({
         packagePath: writePackage({
-          dependencies: {'@heroui/react': '^3.0.0', '@heroui/styles': '^3.0.0', react: '18.0.0'}
+          dependencies: {'@evraui/react': '^3.0.0', '@evraui/styles': '^3.0.0', react: '18.0.0'}
         })
       })
     ).rejects.toMatchObject({code: 0});
@@ -160,8 +160,8 @@ describe('upgradeAction', () => {
       command: 'upgrade',
       ok: true,
       packages: [
-        {from: '3.0.0', package: '@heroui/react', to: '4.0.0'},
-        {from: '3.0.0', package: '@heroui/styles', to: '4.0.0'},
+        {from: '3.0.0', package: '@evraui/react', to: '4.0.0'},
+        {from: '3.0.0', package: '@evraui/styles', to: '4.0.0'},
         {from: '18.0.0', package: 'react', to: '19.2.0'}
       ],
       upgraded: true
@@ -176,7 +176,7 @@ describe('upgradeAction', () => {
 
     await expect(
       upgradeAction({
-        packagePath: writePackage({dependencies: {'@heroui/react': '3.0.0'}})
+        packagePath: writePackage({dependencies: {'@evraui/react': '3.0.0'}})
       })
     ).rejects.toMatchObject({code: 0});
     expect(exec).not.toHaveBeenCalled();
@@ -189,7 +189,7 @@ describe('upgradeAction', () => {
 
     await expect(
       upgradeAction({
-        packagePath: writePackage({dependencies: {'@heroui/react': '3.0.0'}})
+        packagePath: writePackage({dependencies: {'@evraui/react': '3.0.0'}})
       })
     ).rejects.toMatchObject({code: 0});
     expect(exec).not.toHaveBeenCalled();

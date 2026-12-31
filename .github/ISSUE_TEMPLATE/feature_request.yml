@@ -2,7 +2,7 @@ name: Feature request
 title: "[Feature Request] YOUR_FEATURE_TITLE_HERE_REPLACE_ME"
 labels: [feature request]
 description:  |
-  💡 Suggest an idea for the `HeroUI CLI` project
+  💡 Suggest an idea for the `EvraUI CLI` project
   Examples
     - propose a new command
     - improve an exiting features
@@ -12,7 +12,7 @@ body:
     attributes:
       value: |
         This issue form is for requesting features only! For example, requesting a new command, behavior ... etc
-        If you want to report a bug, please use the [bug report form](https://github.com/heroui-inc/heroui-cli/issues/new?assignees=&labels=&template=bug_report.yml).
+        If you want to report a bug, please use the [bug report form](https://github.com/ezhilselvan1109/evraui-cli/issues/new?assignees=&labels=&template=bug_report.yml).
   - type: textarea
     validations:
       required: true

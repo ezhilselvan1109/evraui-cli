@@ -2,7 +2,7 @@ import type {SAFE_ANY} from '@helpers/type';
 
 import {getLatestVersion} from 'src/scripts/helpers';
 
-import {HEROUI_CLI} from './required';
+import {EVRAUI_CLI} from './required';
 
 export type Store = {
   debug: boolean;
@@ -24,7 +24,7 @@ export async function getStore<T extends StoreKeys = StoreKeys>(key: T): Promise
   let data = store[key];
 
   if (!data && key === 'cliLatestVersion') {
-    data = (await getLatestVersion(HEROUI_CLI)) as SAFE_ANY;
+    data = (await getLatestVersion(EVRAUI_CLI)) as SAFE_ANY;
 
     store[key] = data;
   }

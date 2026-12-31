@@ -28,7 +28,7 @@ describe('store', () => {
     await expect(getStore('cliLatestVersion')).resolves.toBe('4.0.0');
 
     expect(getLatestVersion).toHaveBeenCalledTimes(1);
-    expect(getLatestVersion).toHaveBeenCalledWith('heroui-cli');
+    expect(getLatestVersion).toHaveBeenCalledWith('evraui-cli');
     expect(getStoreSync('cliLatestVersion')).toBe('4.0.0');
   });
 

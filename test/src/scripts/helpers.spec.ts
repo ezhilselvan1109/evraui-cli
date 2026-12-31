@@ -34,9 +34,9 @@ describe('scripts/helpers', () => {
   });
 
   async function loadHelpers() {
-    workspace = mkdtempSync(join(tmpdir(), 'heroui-helpers-'));
+    workspace = mkdtempSync(join(tmpdir(), 'evraui-helpers-'));
     vi.resetModules();
-    vi.stubEnv('HEROUI_CACHE_DIR', join(workspace, 'cache'));
+    vi.stubEnv('EVRAUI_CACHE_DIR', join(workspace, 'cache'));
     vi.stubEnv('TMPDIR', join(workspace, 'tmp'));
     vi.stubEnv('TMP', join(workspace, 'tmp'));
     vi.stubEnv('TEMP', join(workspace, 'tmp'));
@@ -62,8 +62,8 @@ describe('scripts/helpers', () => {
     );
     const {getLatestVersion, oraExecCmd} = await loadHelpers();
 
-    await expect(oraExecCmd('npm view heroui-cli version', 'Fetching')).resolves.toBe('9.9.9');
-    await expect(getLatestVersion('heroui-cli')).resolves.toBe('9.9.9');
+    await expect(oraExecCmd('npm view evraui-cli version', 'Fetching')).resolves.toBe('9.9.9');
+    await expect(getLatestVersion('evraui-cli')).resolves.toBe('9.9.9');
   });
 
   it('rejects when the command fails', async () => {

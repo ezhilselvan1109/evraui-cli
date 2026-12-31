@@ -71,7 +71,7 @@ describe('cli program handlers', () => {
 
   it('recognizes design-md and suggests it for a typo', async () => {
     installExitMock();
-    process.argv = ['node', 'heroui', 'design-md'];
+    process.argv = ['node', 'evraui', 'design-md'];
     const error = vi.spyOn(Logger, 'error').mockImplementation(() => {});
 
     expect(commandFromArgv()).toBe('design-md');
@@ -87,15 +87,15 @@ describe('cli program handlers', () => {
 
     await expect(
       runDefaultAction({
-        helpInformation: () => 'HeroUI CLI v1\n\ninit [name]\n'
+        helpInformation: () => 'EvraUI CLI v1\n\ninit [name]\n'
       })
     ).rejects.toMatchObject({code: 0});
     expect(log.mock.calls.flat().join('\n')).toContain('init');
-    expect(log.mock.calls.flat().join('\n')).not.toContain('HeroUI CLI v');
+    expect(log.mock.calls.flat().join('\n')).not.toContain('EvraUI CLI v');
   });
 
   it('returns before touching the cache when no command name is present', async () => {
-    await runPreAction({args: [], rawArgs: ['node', 'heroui']});
+    await runPreAction({args: [], rawArgs: ['node', 'evraui']});
 
     expect(initCache).not.toHaveBeenCalled();
   });
@@ -106,7 +106,7 @@ describe('cli program handlers', () => {
     vi.spyOn(Logger, 'newLine').mockImplementation(() => {});
     await runPreAction({
       args: ['doctor'],
-      rawArgs: ['node', 'heroui', 'doctor', '--no-cache', '-d']
+      rawArgs: ['node', 'evraui', 'doctor', '--no-cache', '-d']
     });
 
     expect(initCache).toHaveBeenCalledWith(true);
@@ -121,7 +121,7 @@ describe('cli program handlers', () => {
 
     await runPreAction({
       args: ['doctor'],
-      rawArgs: ['node', 'heroui', 'doctor', '--json']
+      rawArgs: ['node', 'evraui', 'doctor', '--json']
     });
 
     expect(store.json).toBe(true);
@@ -146,7 +146,7 @@ describe('cli program handlers', () => {
     getLatestVersion.mockRejectedValueOnce(new Error('offline'));
 
     await expect(
-      runPreAction({args: ['env'], rawArgs: ['node', 'heroui', 'env', '--debug']})
+      runPreAction({args: ['env'], rawArgs: ['node', 'evraui', 'env', '--debug']})
     ).resolves.toBeUndefined();
     expect(initCache).toHaveBeenCalledWith(false);
   });
@@ -164,7 +164,7 @@ describe('cli program handlers', () => {
 
   it('reports a parse error and tracks agents-md when that command was used', async () => {
     installExitMock();
-    process.argv = ['node', 'heroui', 'agents-md'];
+    process.argv = ['node', 'evraui', 'agents-md'];
     vi.spyOn(Logger, 'error').mockImplementation(() => {});
     vi.spyOn(Logger, 'log').mockImplementation(() => {});
     vi.spyOn(Logger, 'grey').mockImplementation(() => {});
@@ -172,7 +172,7 @@ describe('cli program handlers', () => {
 
     await expect(handleParseError(new Error('parse'))).rejects.toBeInstanceOf(ExitError);
 
-    process.argv = ['node', 'heroui', 'init'];
+    process.argv = ['node', 'evraui', 'init'];
     await expect(handleParseError(new Error('parse'))).rejects.toBeInstanceOf(ExitError);
   });
 
@@ -192,7 +192,7 @@ describe('cli program handlers', () => {
 
   it('tracks unexpected design-md errors before exiting', async () => {
     installExitMock();
-    process.argv = ['node', 'heroui', 'design-md'];
+    process.argv = ['node', 'evraui', 'design-md'];
     store.json = true;
     vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
     const analytics = new Analytics({dryRun: true, host: '', key: ''});

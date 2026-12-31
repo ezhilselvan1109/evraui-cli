@@ -94,7 +94,7 @@ describe('codemod helpers', () => {
   });
 
   it('resolves globs and finds project files', async () => {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-find-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-find-'));
     process.chdir(workspace);
     writeFileSync(path.join(workspace, 'app.ts'), 'export const value = 1;\n', 'utf-8');
     writeFileSync(path.join(workspace, 'note.json'), '{}\n', 'utf-8');
@@ -112,7 +112,7 @@ describe('codemod helpers', () => {
   });
 
   it('stores, parses, and writes file contents', () => {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-store-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-store-'));
     const file = path.join(workspace, 'app.tsx');
     const broken = path.join(workspace, 'broken.ts');
     const json = path.join(workspace, 'package.json');
@@ -157,7 +157,7 @@ describe('codemod helpers', () => {
     expect(getCanRunCodemod('npmrc', 'npmrc')).toBe(true);
     expect(getCanRunCodemod('npmrc', 'css-variables')).toBe(false);
 
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-filter-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-filter-'));
     const file = path.join(workspace, 'app.ts');
 
     writeFileSync(file, 'import "@nextui-org/react";\n', 'utf-8');
@@ -178,7 +178,7 @@ describe('codemod helpers', () => {
       }))
     );
 
-    await expect(fetchPackageLatestVersion('@heroui/react')).resolves.toBe('9.9.9');
+    await expect(fetchPackageLatestVersion('@evraui/react')).resolves.toBe('9.9.9');
 
     vi.stubGlobal(
       'fetch',
@@ -186,7 +186,7 @@ describe('codemod helpers', () => {
         throw new Error('fetch failed');
       })
     );
-    await expect(fetchPackageLatestVersion('@heroui/react')).rejects.toThrow('Connection failed');
+    await expect(fetchPackageLatestVersion('@evraui/react')).rejects.toThrow('Connection failed');
 
     vi.stubGlobal(
       'fetch',
@@ -195,7 +195,7 @@ describe('codemod helpers', () => {
         status: 500
       }))
     );
-    await expect(fetchPackageLatestVersion('@heroui/react')).rejects.toThrow('status 500');
+    await expect(fetchPackageLatestVersion('@evraui/react')).rejects.toThrow('status 500');
   });
 
   it('builds progress bars', () => {
@@ -204,7 +204,7 @@ describe('codemod helpers', () => {
   });
 
   it('lints with eslint or prettier when those packages resolve', async () => {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-lint-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-lint-'));
     const file = path.join(workspace, 'app.ts');
 
     writeFileSync(file, 'export const value = 1', 'utf-8');

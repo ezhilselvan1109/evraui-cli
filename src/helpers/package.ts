@@ -4,7 +4,7 @@ import {readFileSync, statSync} from 'node:fs';
 
 import {resolve} from 'pathe';
 
-import {HERO_UI} from 'src/constants/required';
+import {EVRA_UI} from 'src/constants/required';
 import {getCacheExecData} from 'src/scripts/cache/cache';
 import {getLatestVersion} from 'src/scripts/helpers';
 
@@ -53,7 +53,7 @@ export function getPackageInfo(packagePath: string) {
   const dependencies = pkg.dependencies || {};
   const allDependencies = {...devDependencies, ...dependencies};
   const allDependenciesKeys = new Set(Object.keys(allDependencies));
-  const isAllComponents = allDependenciesKeys.has(HERO_UI);
+  const isAllComponents = allDependenciesKeys.has(EVRA_UI);
 
   return {
     allDependencies,

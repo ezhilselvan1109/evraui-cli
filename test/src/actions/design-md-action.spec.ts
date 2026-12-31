@@ -28,7 +28,7 @@ vi.mock('src/analytics', () => ({
 
 vi.mock('src/analytics/notice', () => ({showAnalyticsNotice: vi.fn()}));
 
-const markdown = '\uFEFF# HeroUI design\r\n\r\nUse semantic tokens. 🎨\r\n';
+const markdown = '\uFEFF# EvraUI design\r\n\r\nUse semantic tokens. 🎨\r\n';
 
 describe('designMdAction', () => {
   let workspace: string;
@@ -39,7 +39,7 @@ describe('designMdAction', () => {
   const stdoutTty = Object.getOwnPropertyDescriptor(process.stdout, 'isTTY');
 
   beforeEach(() => {
-    workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-design-md-test-'));
+    workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-design-md-test-'));
     vi.spyOn(process, 'cwd').mockReturnValue(workspace);
     Object.defineProperty(process.stdin, 'isTTY', {configurable: true, value: true});
     Object.defineProperty(process.stdout, 'isTTY', {configurable: true, value: true});
@@ -84,7 +84,7 @@ describe('designMdAction', () => {
     'downloads %s without installed packages',
     async (selection) => {
       await expect(designMdAction({[selection]: true})).rejects.toMatchObject({code: 0});
-      expect(fetchMock).toHaveBeenCalledWith(`https://heroui.com/${selection}/DESIGN.md`);
+      expect(fetchMock).toHaveBeenCalledWith(`https://evraui.com/${selection}/DESIGN.md`);
       expect(fs.readFileSync(destination())).toEqual(Buffer.from(markdown));
       expect(fs.readdirSync(workspace)).toEqual(['DESIGN.md']);
       expect(getSelect).not.toHaveBeenCalled();
@@ -105,36 +105,36 @@ describe('designMdAction', () => {
   );
 
   it.each([
-    ['@heroui/react', 'react'],
-    ['heroui-native', 'native']
+    ['@evraui/react', 'react'],
+    ['evraui-native', 'native']
   ])('detects %s', async (packageName, selection) => {
     writePackage({[packageName!]: '3.0.0'});
     store.json = true;
     captureStdout();
 
     await expect(designMdAction({})).rejects.toMatchObject({code: 0});
-    expect(fetchMock).toHaveBeenCalledWith(`https://heroui.com/${selection}/DESIGN.md`);
+    expect(fetchMock).toHaveBeenCalledWith(`https://evraui.com/${selection}/DESIGN.md`);
     expect(getSelect).not.toHaveBeenCalled();
   });
 
   it('uses workspace detection', async () => {
     writePackage({});
     fs.writeFileSync(path.join(workspace, 'pnpm-workspace.yaml'), "packages:\n  - 'apps/*'\n");
-    writePackage({'heroui-native': '1.0.0'}, path.join(workspace, 'apps', 'mobile'));
+    writePackage({'evraui-native': '1.0.0'}, path.join(workspace, 'apps', 'mobile'));
 
     await expect(designMdAction({})).rejects.toMatchObject({code: 0});
-    expect(fetchMock).toHaveBeenCalledWith('https://heroui.com/native/DESIGN.md');
+    expect(fetchMock).toHaveBeenCalledWith('https://evraui.com/native/DESIGN.md');
   });
 
   it.each([false, true])(
     'prompts when platform is ambiguous (both installed: %s)',
     async (both) => {
-      if (both) writePackage({'@heroui/react': '3.0.0', 'heroui-native': '1.0.0'});
+      if (both) writePackage({'@evraui/react': '3.0.0', 'evraui-native': '1.0.0'});
       vi.mocked(getSelect).mockResolvedValue('native');
 
       await expect(designMdAction({})).rejects.toMatchObject({code: 0});
       expect(getSelect).toHaveBeenCalledOnce();
-      expect(fetchMock).toHaveBeenCalledWith('https://heroui.com/native/DESIGN.md');
+      expect(fetchMock).toHaveBeenCalledWith('https://evraui.com/native/DESIGN.md');
     }
   );
 
@@ -232,7 +232,7 @@ describe('designMdAction', () => {
           ok: true,
           outputFile: destination(),
           selection: 'react',
-          sourceUrl: 'https://heroui.com/react/DESIGN.md'
+          sourceUrl: 'https://evraui.com/react/DESIGN.md'
         },
         null,
         2
@@ -271,7 +271,7 @@ describe('designMdAction', () => {
     expect(fs.readFileSync(destination(), 'utf-8')).toBe('custom rules');
     expect(fs.readdirSync(workspace)).toEqual(['DESIGN.md']);
     expect(JSON.parse(read())).toMatchObject({command: 'design-md', ok: false});
-    expect(JSON.parse(read()).error).toContain('https://heroui.com/react/DESIGN.md');
+    expect(JSON.parse(read()).error).toContain('https://evraui.com/react/DESIGN.md');
     expect(analytics.trackError).toHaveBeenCalledExactlyOnceWith({
       error: expect.any(Error),
       errorEvent: 'DESIGN_MD_ERROR',
@@ -322,7 +322,7 @@ describe('designMdAction', () => {
   });
 
   it('parses command options and returns the JSON result', async () => {
-    process.argv = ['node', 'heroui', 'design-md', '--native', '--json'];
+    process.argv = ['node', 'evraui', 'design-md', '--native', '--json'];
     const read = captureStdout();
     const program = new Command();
 

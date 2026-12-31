@@ -35,7 +35,7 @@ async function importCache(env: Record<string, string>) {
 }
 
 beforeEach(() => {
-  workspace = mkdtempSync(join(tmpdir(), 'heroui-cli-cache-test-'));
+  workspace = mkdtempSync(join(tmpdir(), 'evraui-cli-cache-test-'));
 });
 
 afterEach(() => {
@@ -52,9 +52,9 @@ describe('cache location', () => {
     ).toBe(false);
   });
 
-  it('honors HEROUI_CACHE_DIR', async () => {
+  it('honors EVRAUI_CACHE_DIR', async () => {
     const cacheDir = join(workspace, 'custom-cache');
-    const {cache, path} = await importCache({HEROUI_CACHE_DIR: cacheDir});
+    const {cache, path} = await importCache({EVRAUI_CACHE_DIR: cacheDir});
 
     cache.initCache();
 
@@ -66,7 +66,7 @@ describe('cache location', () => {
     const xdgCacheHome = join(workspace, 'xdg');
     const {path} = await importCache({XDG_CACHE_HOME: xdgCacheHome});
 
-    expect(path.CACHE_DIR).toBe(resolve(xdgCacheHome, 'heroui-cli'));
+    expect(path.CACHE_DIR).toBe(resolve(xdgCacheHome, 'evraui-cli'));
   });
 });
 
@@ -74,38 +74,38 @@ describe('unwritable cache location', () => {
   it('falls back to the temporary directory', async () => {
     const fallbackDir = join(workspace, 'fallback');
     const {cache} = await importCache({
-      HEROUI_CACHE_DIR: unwritablePath(),
+      EVRAUI_CACHE_DIR: unwritablePath(),
       TEMP: fallbackDir,
       TMP: fallbackDir,
       TMPDIR: fallbackDir
     });
 
-    cache.cacheData('@heroui/react', {version: '3.0.0'});
+    cache.cacheData('@evraui/react', {version: '3.0.0'});
 
-    expect(existsSync(join(fallbackDir, 'heroui-cli', 'data.json'))).toBe(true);
-    expect(cache.getCacheData()['@heroui/react']?.version).toBe('3.0.0');
+    expect(existsSync(join(fallbackDir, 'evraui-cli', 'data.json'))).toBe(true);
+    expect(cache.getCacheData()['@evraui/react']?.version).toBe('3.0.0');
   });
 
   it('degrades to no caching when no location is writable', async () => {
     const unwritable = unwritablePath();
     const {cache} = await importCache({
-      HEROUI_CACHE_DIR: unwritable,
+      EVRAUI_CACHE_DIR: unwritable,
       TEMP: unwritable,
       TMP: unwritable,
       TMPDIR: unwritable
     });
 
     expect(() => cache.initCache()).not.toThrow();
-    expect(() => cache.cacheData('@heroui/react', {version: '3.0.0'})).not.toThrow();
+    expect(() => cache.cacheData('@evraui/react', {version: '3.0.0'})).not.toThrow();
     expect(cache.getCacheData()).toEqual({});
   });
 });
 
 describe('cache contents', () => {
-  it('prefers HEROUI_CACHE_DIR over XDG_CACHE_HOME', async () => {
+  it('prefers EVRAUI_CACHE_DIR over XDG_CACHE_HOME', async () => {
     const cacheDir = join(workspace, 'custom-cache');
     const {path} = await importCache({
-      HEROUI_CACHE_DIR: cacheDir,
+      EVRAUI_CACHE_DIR: cacheDir,
       XDG_CACHE_HOME: join(workspace, 'xdg')
     });
 
@@ -113,35 +113,35 @@ describe('cache contents', () => {
   });
 
   it('skips reads and writes when caching is disabled', async () => {
-    const {cache} = await importCache({HEROUI_CACHE_DIR: join(workspace, 'custom-cache')});
+    const {cache} = await importCache({EVRAUI_CACHE_DIR: join(workspace, 'custom-cache')});
 
     cache.initCache(true);
-    cache.cacheData('@heroui/react', {version: '3.0.0'});
+    cache.cacheData('@evraui/react', {version: '3.0.0'});
 
     expect(cache.getCacheData()).toEqual({});
-    expect(cache.isExpired('@heroui/react')).toBe(true);
+    expect(cache.isExpired('@evraui/react')).toBe(true);
   });
 
   it('treats a fresh entry as current and a past expiry as expired', async () => {
     const cacheDir = join(workspace, 'custom-cache');
-    const {cache} = await importCache({HEROUI_CACHE_DIR: cacheDir});
+    const {cache} = await importCache({EVRAUI_CACHE_DIR: cacheDir});
 
     cache.initCache();
-    cache.cacheData('@heroui/react', {version: '3.0.0'});
+    cache.cacheData('@evraui/react', {version: '3.0.0'});
 
-    expect(cache.isExpired('@heroui/react')).toBe(false);
+    expect(cache.isExpired('@evraui/react')).toBe(false);
 
     const data = cache.getCacheData();
 
-    data['@heroui/react']!.expiredDate = Date.now() - 1;
+    data['@evraui/react']!.expiredDate = Date.now() - 1;
     writeFileSync(join(cacheDir, 'data.json'), JSON.stringify(data), 'utf8');
 
-    expect(cache.isExpired('@heroui/react')).toBe(true);
+    expect(cache.isExpired('@evraui/react')).toBe(true);
   });
 
   it('drops already expired entries when writing a new one', async () => {
     const cacheDir = join(workspace, 'custom-cache');
-    const {cache} = await importCache({HEROUI_CACHE_DIR: cacheDir});
+    const {cache} = await importCache({EVRAUI_CACHE_DIR: cacheDir});
 
     cache.initCache();
     cache.cacheData('old', {version: '1.0.0'});
@@ -160,7 +160,7 @@ describe('cache contents', () => {
 
   it('returns an empty cache when the file is corrupt', async () => {
     const cacheDir = join(workspace, 'custom-cache');
-    const {cache} = await importCache({HEROUI_CACHE_DIR: cacheDir});
+    const {cache} = await importCache({EVRAUI_CACHE_DIR: cacheDir});
 
     cache.initCache();
     writeFileSync(join(cacheDir, 'data.json'), '{', 'utf8');
@@ -169,38 +169,38 @@ describe('cache contents', () => {
   });
 
   it('fetches a package version and then reuses it', async () => {
-    const {cache} = await importCache({HEROUI_CACHE_DIR: join(workspace, 'custom-cache')});
+    const {cache} = await importCache({EVRAUI_CACHE_DIR: join(workspace, 'custom-cache')});
     const {oraExecCmd} = await import('../../../src/scripts/helpers');
 
     vi.mocked(oraExecCmd).mockClear();
     cache.initCache();
 
-    await expect(cache.getPackageVersion('@heroui/react')).resolves.toEqual({version: ''});
-    await expect(cache.getPackageVersion('@heroui/react')).resolves.toEqual({version: ''});
+    await expect(cache.getPackageVersion('@evraui/react')).resolves.toEqual({version: ''});
+    await expect(cache.getPackageVersion('@evraui/react')).resolves.toEqual({version: ''});
     expect(oraExecCmd).toHaveBeenCalledTimes(1);
   });
 
   it('caches command output', async () => {
-    const {cache} = await importCache({HEROUI_CACHE_DIR: join(workspace, 'custom-cache')});
+    const {cache} = await importCache({EVRAUI_CACHE_DIR: join(workspace, 'custom-cache')});
 
     cache.initCache();
 
-    await expect(cache.getCacheExecData('npm view heroui-cli version')).resolves.toBe('');
-    await expect(cache.getCacheExecData('npm view heroui-cli version')).resolves.toBe('');
+    await expect(cache.getCacheExecData('npm view evraui-cli version')).resolves.toBe('');
+    await expect(cache.getCacheExecData('npm view evraui-cli version')).resolves.toBe('');
   });
 
   it('removes the stubbed cache directories', async () => {
     const cacheDir = join(workspace, 'custom-cache');
     const fallbackDir = join(workspace, 'fallback');
     const {cache} = await importCache({
-      HEROUI_CACHE_DIR: cacheDir,
+      EVRAUI_CACHE_DIR: cacheDir,
       TEMP: fallbackDir,
       TMP: fallbackDir,
       TMPDIR: fallbackDir
     });
 
     cache.initCache();
-    cache.cacheData('@heroui/react', {version: '3.0.0'});
+    cache.cacheData('@evraui/react', {version: '3.0.0'});
     cache.removeCache();
 
     expect(existsSync(cacheDir)).toBe(false);

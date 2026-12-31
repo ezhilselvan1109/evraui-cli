@@ -12,7 +12,7 @@ import {safeJsonParse} from './utils';
  * they do with the result still differs, so only the collection is shared.
  *
  * @param packages Packages whose peer dependencies should be read
- * @param exclude Peer names to skip, e.g. the HeroUI packages themselves
+ * @param exclude Peer names to skip, e.g. the EvraUI packages themselves
  */
 export async function collectPeerDependencies(
   packages: readonly string[],

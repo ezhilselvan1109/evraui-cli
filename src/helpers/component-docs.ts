@@ -1,7 +1,7 @@
 import {cacheData, getCacheData, isExpired} from 'src/scripts/cache/cache';
 
 const DOCS_CONTENT_URL =
-  'https://raw.githubusercontent.com/heroui-inc/heroui/v3/apps/docs/content/docs/en/react/components';
+  'https://raw.githubusercontent.com/ezhilselvan1109/evraui/main/apps/docs/content/docs/en/react/components';
 
 const CATALOG_URL = `${DOCS_CONTENT_URL}/meta.json`;
 const CATALOG_CACHE_KEY = 'docs:react:components:meta';
@@ -28,7 +28,7 @@ export function toComponentSlug(input: string): string {
 }
 
 export function componentDocsUrl(slug: string): string {
-  return `https://heroui.com/docs/react/components/${slug}`;
+  return `https://evraui.com/docs/react/components/${slug}`;
 }
 
 /**

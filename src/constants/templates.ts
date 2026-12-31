@@ -15,7 +15,7 @@ export const APP_NAME = 'next-app-template';
 export const PAGES_NAME = 'next-pages-template';
 export const VITE_NAME = 'vite-template';
 export const REACT_ROUTER_NAME = 'react-router-template';
-export const DEFAULT_PROJECT_NAME = 'heroui-app';
+export const DEFAULT_PROJECT_NAME = 'evraui-app';
 
 /**
  * Lives here rather than in init-action so that helpers/init can validate a

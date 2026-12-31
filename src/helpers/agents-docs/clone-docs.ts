@@ -1,4 +1,4 @@
-import type {DocSelection} from './heroui-agents-md';
+import type {DocSelection} from './evraui-agents-md';
 
 import {execSync} from 'node:child_process';
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ const MIGRATION_WORKFLOWS_DIR = '(workflows)';
 const MIGRATION_FOR_AGENTS_DIR = '(migration-for-agents)';
 
 /**
- * Locale-prefixed root for documentation content in the heroui repo.
+ * Locale-prefixed root for documentation content in the evraui repo.
  * Docs were moved under `en/` (with a sibling `cn/`) for i18n on the v3 branch.
  * If this path is changed upstream, update both the sparse-checkout patterns
  * and the source-dir paths below.
@@ -93,12 +93,12 @@ export async function cloneDocsFolder(
   selection: DocSelection,
   useSsh: boolean
 ): Promise<void> {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-agents-md-'));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-agents-md-'));
 
   // Use SSH URL if flag is set, otherwise use HTTPS
   const repoUrl = useSsh
-    ? 'git@github.com:heroui-inc/heroui.git'
-    : 'https://github.com/heroui-inc/heroui.git';
+    ? 'git@github.com:ezhilselvan1109/evraui.git'
+    : 'https://github.com/ezhilselvan1109/evraui.git';
 
   try {
     try {
@@ -111,7 +111,7 @@ export async function cloneDocsFolder(
 
       if (message.includes('not found') || message.includes('did not match')) {
         throw new Error(
-          `Could not find documentation for HeroUI ${ref}. This branch/tag may not exist on GitHub.`
+          `Could not find documentation for EvraUI ${ref}. This branch/tag may not exist on GitHub.`
         );
       }
       throw error;
@@ -151,7 +151,7 @@ export async function cloneDocsFolder(
 
       if (!fs.existsSync(sourceReactDir)) {
         throw new Error(
-          `Expected React docs at "${DOCS_CONTENT_ROOT}/react" on branch "${ref}" but the directory is missing. The upstream docs layout may have changed; please report this at https://github.com/heroui-inc/heroui-cli/issues.`
+          `Expected React docs at "${DOCS_CONTENT_ROOT}/react" on branch "${ref}" but the directory is missing. The upstream docs layout may have changed; please report this at https://github.com/ezhilselvan1109/evraui-cli/issues.`
         );
       }
 
@@ -179,7 +179,7 @@ export async function cloneDocsFolder(
 
       if (!fs.existsSync(sourceNativeDir)) {
         throw new Error(
-          `Expected Native docs at "${DOCS_CONTENT_ROOT}/native" on branch "${ref}" but the directory is missing. The upstream docs layout may have changed; please report this at https://github.com/heroui-inc/heroui-cli/issues.`
+          `Expected Native docs at "${DOCS_CONTENT_ROOT}/native" on branch "${ref}" but the directory is missing. The upstream docs layout may have changed; please report this at https://github.com/ezhilselvan1109/evraui-cli/issues.`
         );
       }
 
@@ -200,7 +200,7 @@ export async function cloneDocsFolder(
 
       if (!fs.existsSync(sourceMigrationDir)) {
         throw new Error(
-          `Expected Migration docs at "${DOCS_CONTENT_ROOT}/react/migration" on branch "${ref}" but the directory is missing. The upstream docs layout may have changed; please report this at https://github.com/heroui-inc/heroui-cli/issues.`
+          `Expected Migration docs at "${DOCS_CONTENT_ROOT}/react/migration" on branch "${ref}" but the directory is missing. The upstream docs layout may have changed; please report this at https://github.com/ezhilselvan1109/evraui-cli/issues.`
         );
       }
 

@@ -1,44 +1,44 @@
 <p align="center">
-  <a href="https://heroui.com">
-      <img width="20%" src="https://raw.githubusercontent.com/heroui-inc/heroui/v3/apps/docs/public/icons/readme-logo.png" alt="heroui" />
-      <h1 align="center">@heroui/codemod</h1>
+  <a href="https://evraui.com">
+      <img width="20%" src="https://raw.githubusercontent.com/ezhilselvan1109/evraui/v3/apps/docs/public/icons/readme-logo.png" alt="evraui" />
+      <h1 align="center">@evraui/codemod</h1>
   </a>
 </p>
 
 <br />
 
-The CLI provides a comprehensive suite of tools to migrate your codebase from NextUI to HeroUI. It renames `@nextui-org/*` packages and APIs to `@heroui/*`. It does not upgrade a project to HeroUI v3. For the v3 migration guides, run `heroui agents-md --migration`.
+The CLI provides a comprehensive suite of tools to migrate your codebase from NextUI to EvraUI. It renames `@nextui-org/*` packages and APIs to `@evraui/*`. It does not upgrade a project to EvraUI v3. For the v3 migration guides, run `evraui agents-md --migration`.
 
 ## Quick Start
 
-> **Note**: `@heroui/codemod` requires [Node.js](https://nodejs.org/en) 22.22.0 or later
+> **Note**: `@evraui/codemod` requires [Node.js](https://nodejs.org/en) 22.22.0 or later
 >
 > **Note**: If running in monorepo, you need to run the command in the root of your monorepo
 
-You can start using @heroui/codemod in one of the following ways:
+You can start using @evraui/codemod in one of the following ways:
 
 ### Npx
 
 ```bash
-npx @heroui/codemod@latest
+npx @evraui/codemod@latest
 ```
 
 ### Global Installation
 
 ```bash
-npm install -g @heroui/codemod
+npm install -g @evraui/codemod
 ```
 
 ## Usage
 
 ```bash
-Usage: @heroui/codemod [command]
+Usage: @evraui/codemod [command]
 
-HeroUI Codemod provides transformations to help migrate your codebase from NextUI to HeroUI
+EvraUI Codemod provides transformations to help migrate your codebase from NextUI to EvraUI
 
 Arguments:
   codemod                Specify which codemod to run
-                         Codemods: import-heroui, package-json-package-name, heroui-provider, tailwindcss-heroui, css-variables, npmrc
+                         Codemods: import-evraui, package-json-package-name, evraui-provider, tailwindcss-evraui, css-variables, npmrc
 
 Options:
   -v, --version          Output the current version
@@ -47,101 +47,101 @@ Options:
   -f, --format           Format the affected files with Prettier
 
 Commands:
-  migrate [projectPath] Migrates your codebase to use the heroui
+  migrate [projectPath] Migrates your codebase to use the evraui
 ```
 
 ## Codemod Arguments
 
-### import-heroui
+### import-evraui
 
-Updates all import statements from `@nextui-org/*` packages to their `@heroui/*` equivalents.
+Updates all import statements from `@nextui-org/*` packages to their `@evraui/*` equivalents.
 
 ```bash
-heroui-codemod import-heroui
+evraui-codemod import-evraui
 ```
 
 Example:
 
-1. `import { Button } from "@nextui-org/button"` to `import { Button } from "@heroui/button"`
+1. `import { Button } from "@nextui-org/button"` to `import { Button } from "@evraui/button"`
 
 ### package-json-package-name
 
-Renames `@nextui-org/*` entries in `dependencies` and `devDependencies` to `@heroui/*`, and sets each version to the latest release. If that lookup fails, the version is set to `latest`.
+Renames `@nextui-org/*` entries in `dependencies` and `devDependencies` to `@evraui/*`, and sets each version to the latest release. If that lookup fails, the version is set to `latest`.
 
 ```bash
-heroui-codemod package-json-package-name
+evraui-codemod package-json-package-name
 ```
 
 Example:
 
-1. `"@nextui-org/button": "2.4.8"` to `"@heroui/button": "<latest>"`
+1. `"@nextui-org/button": "2.4.8"` to `"@evraui/button": "<latest>"`
 
-### heroui-provider
+### evraui-provider
 
-Migrate `NextUIProvider` to `HeroUIProvider`.
+Migrate `NextUIProvider` to `EvraUIProvider`.
 
 ```bash
-heroui-codemod heroui-provider
+evraui-codemod evraui-provider
 ```
 
 Example:
 
-1. `import { NextUIProvider } from "@nextui-org/react"` to `import { HeroUIProvider } from "@heroui/react"`
+1. `import { NextUIProvider } from "@nextui-org/react"` to `import { EvraUIProvider } from "@evraui/react"`
 
-2. `<NextUIProvider>...</NextUIProvider>` to `<HeroUIProvider>...</HeroUIProvider>`
+2. `<NextUIProvider>...</NextUIProvider>` to `<EvraUIProvider>...</EvraUIProvider>`
 
-### tailwindcss-heroui
+### tailwindcss-evraui
 
-Updates `tailwind.config.js` and `tailwind.config.ts` to use the `@heroui` package.
+Updates `tailwind.config.js` and `tailwind.config.ts` to use the `@evraui` package.
 
 ```bash
-heroui-codemod tailwindcss-heroui
+evraui-codemod tailwindcss-evraui
 ```
 
 Example:
 
-1. `const {nextui} = require('@nextui-org/theme')` to `const {heroui} = require('@heroui/theme')`
+1. `const {nextui} = require('@nextui-org/theme')` to `const {evraui} = require('@evraui/theme')`
 
-2. `plugins: [nextui({...})]` to `plugins: [heroui({...})]`
+2. `plugins: [nextui({...})]` to `plugins: [evraui({...})]`
 
-3. `content: ['./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}']` to `content: ['./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}']`
+3. `content: ['./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}']` to `content: ['./node_modules/@evraui/theme/dist/**/*.{js,ts,jsx,tsx}']`
 
 ### css-variables
 
-Rewrites CSS variables that start with `--nextui-` to `--heroui-` in the scanned source files.
+Rewrites CSS variables that start with `--nextui-` to `--evraui-` in the scanned source files.
 
 ```bash
-heroui-codemod css-variables
+evraui-codemod css-variables
 ```
 
 Example:
 
-1. `className="text-[var(--nextui-primary-500)]"` to `className="text-[var(--heroui-primary-500)]"`
+1. `className="text-[var(--nextui-primary-500)]"` to `className="text-[var(--evraui-primary-500)]"`
 
 ### npmrc (Pnpm only)
 
-Migrate the `.npmrc` file to use the `@heroui` package.
+Migrate the `.npmrc` file to use the `@evraui` package.
 
 ```bash
-heroui-codemod npmrc
+evraui-codemod npmrc
 ```
 
 Example:
 
-1. `public-hoist-pattern[]=*@nextui-org/theme*` to `public-hoist-pattern[]=*@heroui/theme*`
+1. `public-hoist-pattern[]=*@nextui-org/theme*` to `public-hoist-pattern[]=*@evraui/theme*`
 
 ## Migrate Command
 
-Migrate your entire codebase from NextUI to HeroUI. Each step asks before it changes files.
+Migrate your entire codebase from NextUI to EvraUI. Each step asks before it changes files.
 
 ```bash
-heroui-codemod migrate [projectPath] [--format]
+evraui-codemod migrate [projectPath] [--format]
 ```
 
 Example:
 
 ```bash
-heroui-codemod migrate ./my-nextui-app
+evraui-codemod migrate ./my-nextui-app
 ```
 
 The npmrc step runs only for pnpm. Remaining `@nextui-org` references are offered when any are left. Formatting is offered unless you pass `--format`, which formats without asking. Dependencies are reinstalled only after `package.json` changes.
@@ -149,23 +149,23 @@ The npmrc step runs only for pnpm. Remaining `@nextui-org` references are offere
 Output:
 
 ```bash
-HeroUI Codemod <version>
+EvraUI Codemod <version>
 
-┌  Starting to migrate NextUI to HeroUI
+┌  Starting to migrate NextUI to EvraUI
 │
 ◇  1. Migrating "package.json"
 │
 ◇  Do you want to migrate package.json?
 │  Yes
 │
-◇  2. Migrating import "nextui" to "heroui"
+◇  2. Migrating import "nextui" to "evraui"
 │
-◇  Do you want to migrate import nextui to heroui?
+◇  Do you want to migrate import nextui to evraui?
 │  Yes
 │
-◇  3. Migrating "NextUIProvider" to "HeroUIProvider"
+◇  3. Migrating "NextUIProvider" to "EvraUIProvider"
 │
-◇  Do you want to migrate NextUIProvider to HeroUIProvider?
+◇  Do you want to migrate NextUIProvider to EvraUIProvider?
 │  Yes
 │
 ◇  4. Migrating "tailwindcss"
@@ -187,7 +187,7 @@ HeroUI Codemod <version>
 │
 │  src/theme.ts
 │
-◇  Do you want to replace all remaining instances of "@nextui-org" with "@heroui"?
+◇  Do you want to replace all remaining instances of "@nextui-org" with "@evraui"?
 │  Yes
 │
 ◇  8. Formatting affected files (Optional)
@@ -205,21 +205,21 @@ HeroUI Codemod <version>
 
 ### Community
 
-We're excited to see the community adopt HeroUI CLI, raise issues, and provide feedback.
+We're excited to see the community adopt EvraUI CLI, raise issues, and provide feedback.
 Whether it's a feature request, bug report, or a project to showcase, please get involved!
 
 - [Discord](https://discord.gg/9b6yyZKmH4)
-- [X](https://x.com/hero_ui)
-- [GitHub Discussions](https://github.com/heroui-inc/heroui-cli/discussions)
+- [X](https://x.com/evra_ui)
+- [GitHub Discussions](https://github.com/ezhilselvan1109/evraui-cli/discussions)
 
 ## Contributing
 
 Contributions are always welcome!
 
-See [CONTRIBUTING.md](https://github.com/heroui-inc/heroui-cli/blob/main/CONTRIBUTING.md) for ways to get started.
+See [CONTRIBUTING.md](https://github.com/ezhilselvan1109/evraui-cli/blob/main/CONTRIBUTING.md) for ways to get started.
 
-Please adhere to this project's [CODE_OF_CONDUCT](https://github.com/heroui-inc/heroui-cli/blob/main/CODE_OF_CONDUCT.md).
+Please adhere to this project's [CODE_OF_CONDUCT](https://github.com/ezhilselvan1109/evraui-cli/blob/main/CODE_OF_CONDUCT.md).
 
 ## License
 
-[MIT](https://github.com/heroui-inc/heroui-cli/blob/main/license)
+[MIT](https://github.com/ezhilselvan1109/evraui-cli/blob/main/license)

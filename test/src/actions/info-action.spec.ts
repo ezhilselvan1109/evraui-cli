@@ -92,7 +92,7 @@ describe('infoAction', () => {
 
     await expect(infoAction('button')).rejects.toMatchObject({code: 1});
     expect(error).toHaveBeenCalledWith(
-      expect.stringContaining('https://heroui.com/docs/react/components/button')
+      expect.stringContaining('https://evraui.com/docs/react/components/button')
     );
   });
 

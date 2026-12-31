@@ -18,7 +18,7 @@ import {
   transformPeerVersion
 } from '@helpers/utils';
 import {resolver} from 'src/constants/path';
-import {HEROUI_PACKAGES, HEROUI_PACKAGES_LABEL} from 'src/constants/required';
+import {EVRAUI_PACKAGES, EVRAUI_PACKAGES_LABEL} from 'src/constants/required';
 import {store} from 'src/constants/store';
 import {getSelect} from 'src/prompts';
 import {compareVersions, getLatestVersion} from 'src/scripts/helpers';
@@ -27,10 +27,10 @@ export async function upgradeAction(options: CommandOptions) {
   const {packagePath = resolver('package.json')} = options;
   const {allDependencies, allDependenciesKeys} = getPackageInfo(packagePath);
 
-  const installed = HEROUI_PACKAGES.filter((pkg) => allDependenciesKeys.has(pkg));
+  const installed = EVRAUI_PACKAGES.filter((pkg) => allDependenciesKeys.has(pkg));
 
   if (!installed.length) {
-    const message = `No HeroUI packages found. Run \`heroui install\` to install ${HEROUI_PACKAGES_LABEL}.`;
+    const message = `No EvraUI packages found. Run \`evraui install\` to install ${EVRAUI_PACKAGES_LABEL}.`;
 
     exitWithJson({command: 'upgrade', error: message, ok: false}, 1);
     Logger.prefix('error', message);

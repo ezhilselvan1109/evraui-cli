@@ -3,12 +3,12 @@ import {afterEach, describe, expect, it, vi} from 'vitest';
 
 const fsState = vi.hoisted(() => {
   const readme = [
-    'Usage: heroui [command]',
+    'Usage: evraui [command]',
     '',
     'init a project',
     '',
     '```bash',
-    'heroui init',
+    'evraui init',
     '```',
     '',
     '## Documentation',
@@ -63,7 +63,7 @@ vi.mock('node:fs', async () => {
         return fsState.readme;
       }
       if (target.endsWith('cli-api.mdx')) {
-        return 'prefix Usage: heroui [command]\nold content';
+        return 'prefix Usage: evraui [command]\nold content';
       }
       if (target.endsWith('routes.json')) {
         return JSON.stringify(fsState.routes);

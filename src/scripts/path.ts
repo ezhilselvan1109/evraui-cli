@@ -2,7 +2,7 @@ import {homedir, tmpdir} from 'node:os';
 
 import {resolve} from 'pathe';
 
-const CACHE_DIR_NAME = 'heroui-cli';
+const CACHE_DIR_NAME = 'evraui-cli';
 
 /**
  * Resolve the per-user cache directory.
@@ -11,10 +11,10 @@ const CACHE_DIR_NAME = 'heroui-cli';
  * the CLI from a read-only zip mount (Yarn PnP `ZipFS`), so writing there fails with `EROFS`.
  */
 function resolveCacheDir(): string {
-  const {HEROUI_CACHE_DIR, LOCALAPPDATA, XDG_CACHE_HOME} = process.env;
+  const {EVRAUI_CACHE_DIR, LOCALAPPDATA, XDG_CACHE_HOME} = process.env;
 
-  if (HEROUI_CACHE_DIR) {
-    return resolve(HEROUI_CACHE_DIR);
+  if (EVRAUI_CACHE_DIR) {
+    return resolve(EVRAUI_CACHE_DIR);
   }
 
   if (XDG_CACHE_HOME) {

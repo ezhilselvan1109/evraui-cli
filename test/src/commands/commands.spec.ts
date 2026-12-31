@@ -45,10 +45,10 @@ describe('command registration', () => {
     expect(flags('uninstall', program)?.join(' ')).toContain('--packagePath');
     expect(flags('list', program)?.join(' ')).toContain('--packagePath');
     expect(program.commands.find((command) => command.name() === 'info')?.description()).toBe(
-      'Shows the API Reference for a HeroUI React component'
+      'Shows the API Reference for a EvraUI React component'
     );
     expect(program.commands.find((command) => command.name() === 'doc')?.description()).toBe(
-      'Shows the documentation for a HeroUI React component'
+      'Shows the documentation for a EvraUI React component'
     );
     expect(flags('env', program)).toEqual(['--json']);
     for (const command of program.commands) {

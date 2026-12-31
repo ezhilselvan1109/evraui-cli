@@ -14,7 +14,7 @@ const buttonDoc = [
   '## Usage',
   '',
   '```tsx',
-  "import { Button } from '@heroui/react';",
+  "import { Button } from '@evraui/react';",
   '```',
   '',
   '## API Reference',

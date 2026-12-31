@@ -23,7 +23,7 @@ describe('detect', () => {
   });
 
   it('detects the package manager from a lockfile', async () => {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-detect-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-detect-'));
     writeFileSync(path.join(workspace, 'pnpm-lock.yaml'), '', 'utf-8');
 
     await expect(detect(workspace)).resolves.toBe('pnpm');
@@ -31,7 +31,7 @@ describe('detect', () => {
   });
 
   it('asks for a package manager when no lockfile exists', async () => {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-detect-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-detect-'));
 
     await expect(detect(workspace)).resolves.toBe('yarn');
     expect(getSelect).toHaveBeenCalled();

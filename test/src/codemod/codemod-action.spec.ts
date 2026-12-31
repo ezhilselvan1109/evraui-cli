@@ -32,22 +32,22 @@ describe('codemod action and program', () => {
   });
 
   it('delegates a known codemod to migrate', () => {
-    codemodAction('import-heroui');
+    codemodAction('import-evraui');
 
-    expect(migrateAction).toHaveBeenCalledWith(['.'], {codemod: 'import-heroui'});
+    expect(migrateAction).toHaveBeenCalledWith(['.'], {codemod: 'import-evraui'});
   });
 
   it('stores debug and format flags before a command', async () => {
-    await runCodemodPreAction({rawArgs: ['node', 'heroui-codemod', '--debug', '--format']});
+    await runCodemodPreAction({rawArgs: ['node', 'evraui-codemod', '--debug', '--format']});
 
     expect(DEBUG.enabled).toBe(true);
     expect(getOptionsValue('format')).toBe(true);
 
-    await runCodemodPreAction({rawArgs: ['node', 'heroui-codemod', '-d', '-f']});
+    await runCodemodPreAction({rawArgs: ['node', 'evraui-codemod', '-d', '-f']});
     expect(DEBUG.enabled).toBe(true);
     expect(getOptionsValue('format')).toBe(true);
 
-    await runCodemodPreAction({rawArgs: ['node', 'heroui-codemod']});
+    await runCodemodPreAction({rawArgs: ['node', 'evraui-codemod']});
     expect(DEBUG.enabled).toBe(false);
     expect(getOptionsValue('format')).toBe(false);
   });

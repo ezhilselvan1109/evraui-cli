@@ -5,7 +5,7 @@ import {infoAction} from '../actions/info-action';
 export function registerInfoCommand(cmd: Command) {
   cmd
     .command('info')
-    .description('Shows the API Reference for a HeroUI React component')
+    .description('Shows the API Reference for a EvraUI React component')
     .argument('<component>', 'Component name, for example button or button-group')
     .action(infoAction);
 }

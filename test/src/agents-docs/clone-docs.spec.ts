@@ -48,7 +48,7 @@ describe('cloneDocsFolder', () => {
   let dest = '';
 
   beforeEach(() => {
-    dest = fs.mkdtempSync(path.join(os.tmpdir(), 'heroui-docs-dest-'));
+    dest = fs.mkdtempSync(path.join(os.tmpdir(), 'evraui-docs-dest-'));
     vi.mocked(execSync).mockReset();
   });
 
@@ -66,7 +66,7 @@ describe('cloneDocsFolder', () => {
 
     await cloneDocsFolder('v3', dest, 'react', true);
 
-    expect(commands[0]).toContain('git@github.com:heroui-inc/heroui.git');
+    expect(commands[0]).toContain('git@github.com:ezhilselvan1109/evraui.git');
     expect(fs.readFileSync(path.join(dest, 'react', 'intro.mdx'), 'utf-8')).toBe('# intro');
     expect(fs.existsSync(path.join(dest, 'react', 'demos', 'button.tsx'))).toBe(true);
     fs.rmSync(dest, {force: true, recursive: true});
@@ -84,7 +84,7 @@ describe('cloneDocsFolder', () => {
     await cloneDocsFolder('v3', dest, 'native', false);
 
     expect(String(vi.mocked(execSync).mock.calls[0]?.[0])).toContain(
-      'https://github.com/heroui-inc/heroui.git'
+      'https://github.com/ezhilselvan1109/evraui.git'
     );
     expect(fs.readFileSync(path.join(dest, 'native', 'intro.mdx'), 'utf-8')).toBe('# native');
     fs.rmSync(dest, {force: true, recursive: true});

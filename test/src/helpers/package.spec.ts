@@ -11,7 +11,7 @@ import {ExitError, installExitMock} from 'test/helpers/exit';
 vi.mock('src/scripts/cache/cache', () => ({
   getCacheExecData: vi.fn(async (cmd: string) => {
     if (String(cmd).includes('homepage')) {
-      return 'https://heroui.com\n';
+      return 'https://evraui.com\n';
     }
 
     if (String(cmd).includes('description')) {
@@ -38,7 +38,7 @@ describe('package helpers', () => {
   });
 
   function writePackage(pkg: unknown) {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-pkg-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-pkg-'));
     writeFileSync(path.join(workspace, 'package.json'), JSON.stringify(pkg), 'utf-8');
 
     return path.join(workspace, 'package.json');
@@ -46,19 +46,19 @@ describe('package helpers', () => {
 
   it('reads dependencies from a package.json file or its directory', () => {
     const packagePath = writePackage({
-      dependencies: {'@heroui/react': '^3.0.0'},
+      dependencies: {'@evraui/react': '^3.0.0'},
       devDependencies: {typescript: '~5.0.0'}
     });
 
     const fromFile = getPackageInfo(packagePath);
 
     expect(fromFile.isAllComponents).toBe(true);
-    expect(fromFile.allDependencies['@heroui/react']).toBe('^3.0.0');
+    expect(fromFile.allDependencies['@evraui/react']).toBe('^3.0.0');
     expect(fromFile.devDependencies.typescript).toBe('~5.0.0');
 
     const fromDir = getPackageInfo(workspace);
 
-    expect(fromDir.packageJson.dependencies['@heroui/react']).toBe('^3.0.0');
+    expect(fromDir.packageJson.dependencies['@evraui/react']).toBe('^3.0.0');
   });
 
   it('exits when the path is missing or unreadable', () => {
@@ -69,17 +69,17 @@ describe('package helpers', () => {
   });
 
   it('loads docs, description, and the latest version for each component', async () => {
-    const details = await transformPackageDetail(['@heroui/react'], {'@heroui/react': '^3.0.0'});
+    const details = await transformPackageDetail(['@evraui/react'], {'@evraui/react': '^3.0.0'});
 
     expect(details[0]).toMatchObject({
       description: 'React components',
-      docs: 'https://heroui.com',
-      name: '@heroui/react',
+      docs: 'https://evraui.com',
+      name: '@evraui/react',
       version: '3.0.0 new: 3.2.0',
       versionMode: '^'
     });
 
-    const latestOnly = await transformPackageDetail(['@heroui/styles'], {}, false);
+    const latestOnly = await transformPackageDetail(['@evraui/styles'], {}, false);
 
     expect(latestOnly[0]?.version).toBe('3.2.0');
   });
@@ -89,7 +89,7 @@ describe('package helpers', () => {
       getCompleteVersion({
         isLatest: false,
         latestVersion: '1.2.3',
-        package: '@heroui/react',
+        package: '@evraui/react',
         version: '1.0.0',
         versionMode: '^'
       })
@@ -99,7 +99,7 @@ describe('package helpers', () => {
         getCompleteVersion({
           isLatest: false,
           latestVersion: '\u001b[32m2.0.0\u001b[0m',
-          package: '@heroui/react',
+          package: '@evraui/react',
           version: '1.0.0',
           versionMode: ''
         })

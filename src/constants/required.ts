@@ -1,9 +1,9 @@
-export const HEROUI_CLI = 'heroui-cli';
+export const EVRAUI_CLI = 'evraui-cli';
 export const TAILWINDCSS = 'tailwindcss';
 
-export const HERO_UI = '@heroui/react';
-export const HEROUI_STYLES = '@heroui/styles';
-export const HEROUI_PACKAGES = [HERO_UI, HEROUI_STYLES] as const;
-/** Human-readable package list, so command copy stays in sync with HEROUI_PACKAGES */
-export const HEROUI_PACKAGES_LABEL = HEROUI_PACKAGES.join(' and ');
-export const DOCS_INSTALLED = 'https://heroui.com/docs/react/getting-started/quick-start';
+export const EVRA_UI = '@evraui/react';
+export const EVRAUI_STYLES = '@evraui/styles';
+export const EVRAUI_PACKAGES = [EVRA_UI, EVRAUI_STYLES] as const;
+/** Human-readable package list, so command copy stays in sync with EVRAUI_PACKAGES */
+export const EVRAUI_PACKAGES_LABEL = EVRAUI_PACKAGES.join(' and ');
+export const DOCS_INSTALLED = 'https://evraui.com/docs/react/getting-started/quick-start';

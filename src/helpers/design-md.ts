@@ -4,7 +4,7 @@ import path from 'node:path';
 export type DesignPlatform = 'react' | 'native';
 
 export function designMdUrl(selection: DesignPlatform): string {
-  return `https://heroui.com/${selection}/DESIGN.md`;
+  return `https://evraui.com/${selection}/DESIGN.md`;
 }
 
 export async function downloadDesignMd(sourceUrl: string): Promise<Buffer> {
@@ -43,7 +43,7 @@ export function writeDesignMd(outputFile: string, content: Buffer): void {
   const directory = path.dirname(outputFile);
 
   fs.mkdirSync(directory, {recursive: true});
-  const staging = fs.mkdtempSync(path.join(directory, '.heroui-design-md-'));
+  const staging = fs.mkdtempSync(path.join(directory, '.evraui-design-md-'));
 
   try {
     const stagedFile = path.join(staging, 'DESIGN.md');

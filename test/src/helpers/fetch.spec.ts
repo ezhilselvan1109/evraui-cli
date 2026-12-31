@@ -35,7 +35,7 @@ describe('downloadTemplate', () => {
 
   it('extracts a successful response', async () => {
     successfulExtract();
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-fetch-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-fetch-'));
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => new Response('template', {status: 200, statusText: 'OK'}))
@@ -51,8 +51,8 @@ describe('downloadTemplate', () => {
     const realTar = await vi.importActual<typeof Tar>('tar');
 
     tarExtract.mockImplementation(realTar.x);
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-fetch-'));
-    const source = mkdtempSync(path.join(tmpdir(), 'heroui-fetch-src-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-fetch-'));
+    const source = mkdtempSync(path.join(tmpdir(), 'evraui-fetch-src-'));
 
     try {
       mkdirSync(path.join(source, 'next-app-template-main'));
@@ -79,7 +79,7 @@ describe('downloadTemplate', () => {
 
   it('throws when the response is not ok', async () => {
     successfulExtract();
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-fetch-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-fetch-'));
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => new Response('nope', {status: 404, statusText: 'Not Found'}))
@@ -91,7 +91,7 @@ describe('downloadTemplate', () => {
   });
 
   it('removes a partial extract when extraction fails', async () => {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-fetch-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-fetch-'));
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => new Response('template', {status: 200, statusText: 'OK'}))
@@ -108,7 +108,7 @@ describe('downloadTemplate', () => {
   });
 
   it('does not replace a directory that is already in the project', async () => {
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-fetch-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-fetch-'));
     const existing = path.join(workspace, 'next-app-template-main');
 
     mkdirSync(existing);
@@ -129,7 +129,7 @@ describe('downloadTemplate', () => {
 
   it('throws when the response has no body', async () => {
     successfulExtract();
-    workspace = mkdtempSync(path.join(tmpdir(), 'heroui-fetch-'));
+    workspace = mkdtempSync(path.join(tmpdir(), 'evraui-fetch-'));
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => ({
